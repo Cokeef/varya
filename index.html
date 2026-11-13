@@ -1,0 +1,4249 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Варя 67</title>
+<meta name="theme-color" content="#4b3af2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234b3af2'/%3E%3Ctext x='32' y='47' font-family='Impact,Arial Black' font-size='38' text-anchor='middle' fill='%23ffd60a' stroke='%2317121f' stroke-width='3' paint-order='stroke'%3E67%3C/text%3E%3C/svg%3E">
+<style data-src="css/main.css">
+/* Варя 67 - стиль: стикеры, толстые обводки, мемный Impact, лучи под бит */
+:root {
+  --bg: #4b3af2;
+  --bg2: #5a4bff;
+  --bg-deep: #2f22b8;
+  --ink: #17121f;
+  --paper: #fff8ec;
+  --six: #ffd60a;
+  --seven: #ff4fa3;
+  --mint: #3df5b0;
+  --orange: #ff8a1f;
+  --sky: #7cc4ff;
+  --muted: #6b6280;
+  --meme: Impact, "Arial Black", "Segoe UI Black", sans-serif;
+  --ui: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --r: 16px;
+  --sh: 5px 5px 0 var(--ink);
+  --sh-sm: 3px 3px 0 var(--ink);
+  --pulse: 0;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-weight: 600;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; }
+::selection { background: var(--six); color: var(--ink); }
+
+/* ---------- общие стикеры и кнопки ---------- */
+.sticker {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--r);
+  box-shadow: var(--sh);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 8px 18px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--sh-sm);
+  font-weight: 800; font-size: 16px;
+  cursor: pointer;
+  transition: transform .08s, box-shadow .08s, background .15s;
+  user-select: none;
+}
+.btn:hover { background: #fff; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn:focus-visible { outline: 3px dashed var(--six); outline-offset: 3px; }
+.btn.six { background: var(--six); }
+.btn.seven { background: var(--seven); color: #fff; }
+.btn.mint { background: var(--mint); }
+.btn.small { min-height: 34px; padding: 4px 10px; font-size: 14px; border-radius: 10px; box-shadow: 2px 2px 0 var(--ink); }
+.btn.icon { width: 44px; padding: 0; }
+.btn.small.icon { width: 34px; }
+.btn[disabled] { opacity: .5; pointer-events: none; }
+
+.meme {
+  font-family: var(--meme);
+  font-weight: 400;
+  letter-spacing: .5px;
+  color: #fff;
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--ink);
+  text-transform: uppercase;
+}
+
+/* ---------- фон с лучами ---------- */
+.rays {
+  position: fixed; inset: -50vmax; z-index: 0; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, var(--bg2) 0deg 10deg, var(--bg) 10deg 20deg);
+  animation: spin 60s linear infinite;
+  opacity: calc(.75 + var(--pulse) * .25);
+}
+.dots {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, .13) 2px, transparent 2.5px);
+  background-size: 26px 26px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- раскладка ---------- */
+.app { position: relative; z-index: 1; }
+/* контент всегда над лучами и точками */
+.app > :not(.rays):not(.dots) { position: relative; z-index: 1; }
+
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 20px 0;
+  max-width: 1280px; margin: 0 auto;
+}
+.logo { font-size: clamp(34px, 6vw, 58px); line-height: 1; margin: 0; display: flex; align-items: baseline; gap: 10px; }
+.logo .n6 { color: var(--six); display: inline-block; transform: rotate(-6deg); }
+.logo .n7 { color: var(--seven); display: inline-block; transform: rotate(7deg) translateY(4px); }
+.counter {
+  padding: 8px 14px; font-size: 14px; text-align: right; line-height: 1.25;
+  transform: rotate(1.5deg);
+}
+.counter b { font-family: var(--meme); font-weight: 400; font-size: 24px; display: block; letter-spacing: .5px; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 24px;
+  align-items: center;
+  max-width: 1280px; margin: 0 auto;
+  padding: 8px 20px 20px;
+  min-height: calc(100vh - 90px);
+}
+.stage { position: relative; display: flex; justify-content: center; align-items: flex-end; min-height: 420px; }
+.varya-wrap {
+  position: relative;
+  width: min(100%, 520px, 62vh);
+  cursor: pointer;
+  filter: drop-shadow(0 6px 0 rgba(23, 18, 31, .25));
+  user-select: none;
+}
+.varya-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+.varya-wrap:focus-visible { outline: 3px dashed var(--six); outline-offset: 6px; border-radius: 20px; }
+svg.varya { overflow: visible; display: block; width: 100%; height: auto; }
+.varya .v-eye-open { transform-box: fill-box; transform-origin: center; transition: transform .06s; }
+.varya.blink .v-eye-open { transform: scaleY(.08); }
+
+.bubble {
+  position: absolute; top: 2%; left: 50%;
+  translate: -50% 0;
+  padding: 10px 16px; max-width: 280px;
+  font-weight: 800; font-size: 16px; text-align: center;
+  transform: rotate(-2deg);
+  pointer-events: none;
+  transition: opacity .25s, scale .25s;
+}
+.bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -14px; translate: -50% 0;
+  border: 11px solid transparent; border-top-color: var(--ink); border-bottom: 0;
+}
+.bubble.hide { opacity: 0; scale: .8; }
+
+.big67 {
+  position: absolute; top: 32%; font-size: clamp(70px, 11vw, 150px); line-height: 1;
+  pointer-events: none; opacity: 0; transition: none;
+}
+.big67.l { left: 2%; color: var(--six); }
+.big67.r { right: 2%; color: var(--seven); }
+.big67.on { animation: bigpop .45s ease-out; }
+@keyframes bigpop {
+  0% { opacity: 1; transform: scale(1.35) rotate(var(--r, -8deg)); }
+  60% { opacity: 1; transform: scale(1) rotate(var(--r, -8deg)); }
+  100% { opacity: 0; transform: scale(.9) translateY(-20px) rotate(var(--r, -8deg)); }
+}
+
+/* ---------- плеер ---------- */
+.side { display: flex; flex-direction: column; gap: 18px; }
+.player { padding: 18px; display: flex; flex-direction: column; gap: 14px; transform: rotate(-.6deg); }
+.player h2 { margin: 0; font-size: 26px; }
+.drop {
+  border: 3px dashed var(--ink); border-radius: 12px;
+  padding: 20px 14px; text-align: center;
+  background: repeating-linear-gradient(-45deg, #fff4d6 0 14px, #fff8ec 14px 28px);
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
+}
+.drop p { margin: 0; font-size: 15px; line-height: 1.35; }
+.drop .hint { color: var(--muted); font-size: 13px; font-weight: 600; }
+.track-name {
+  font-weight: 800; font-size: 17px; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.track-sub { font-size: 13px; color: var(--muted); }
+.transport { display: flex; align-items: center; gap: 10px; }
+.play-btn { width: 56px; height: 56px; min-height: 56px; border-radius: 50%; padding: 0; background: var(--six); flex: none; }
+.play-btn svg { width: 22px; height: 22px; }
+.seek { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.times { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 14px; background: transparent; cursor: pointer; margin: 0;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 12px; border: 3px solid var(--ink); border-radius: 8px;
+  background: linear-gradient(90deg, var(--seven) 0 var(--p, 0%), #fff var(--p, 0%));
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px;
+  background: var(--six); border: 3px solid var(--ink); border-radius: 50%;
+}
+input[type="range"]::-moz-range-track { height: 6px; border: 3px solid var(--ink); border-radius: 8px; background: #fff; }
+input[type="range"]::-moz-range-progress { height: 6px; background: var(--seven); border: 3px solid var(--ink); border-radius: 8px; }
+input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; background: var(--six); border: 3px solid var(--ink); border-radius: 50%; }
+
+.bpm-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.bpm {
+  font-family: var(--meme); font-size: 26px; line-height: 1; padding: 4px 10px;
+  background: var(--ink); color: var(--six); border-radius: 10px; margin-right: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.bpm small { font-family: var(--ui); font-size: 11px; color: #fff; font-weight: 700; margin-left: 4px; }
+.vol-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.vol-row input { flex: 1; }
+.row-links { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.loading { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+.loading .spin6 { font-family: var(--meme); font-size: 30px; animation: wob .5s ease-in-out infinite alternate; color: var(--seven); -webkit-text-stroke: 1.5px var(--ink); }
+@keyframes wob { from { transform: rotate(-15deg) scale(.9); } to { transform: rotate(15deg) scale(1.1); } }
+
+/* ---------- игры ---------- */
+.games { max-width: 1280px; margin: 0 auto; padding: 10px 20px 60px; }
+.games-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 10px 0 18px; }
+.games-head h2 { font-size: clamp(40px, 6vw, 64px); margin: 0; line-height: 1; }
+.games-head p { margin: 0; color: #fff; font-weight: 700; opacity: .9; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; }
+.card {
+  position: relative; text-align: left; padding: 0; cursor: pointer; overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform .12s, box-shadow .12s;
+}
+.card:nth-child(4n+1) { transform: rotate(-1.2deg); }
+.card:nth-child(4n+2) { transform: rotate(.8deg); }
+.card:nth-child(4n+3) { transform: rotate(-.5deg); }
+.card:nth-child(4n+4) { transform: rotate(1.3deg); }
+.card:hover { transform: rotate(0) translate(-2px, -3px) scale(1.02); box-shadow: 8px 8px 0 var(--ink); }
+.card:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.card:focus-visible { outline: 3px dashed var(--six); outline-offset: 4px; }
+.card .art { height: 130px; display: grid; place-items: center; border-bottom: 3px solid var(--ink); position: relative; overflow: hidden; }
+.card .art svg { height: 100%; width: auto; }
+.card .info { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.card .title { font-family: var(--meme); font-size: 26px; line-height: 1.05; letter-spacing: .3px; text-transform: uppercase; }
+.card .desc { font-size: 14px; color: var(--muted); line-height: 1.35; flex: 1; }
+.card .best { font-size: 13px; font-weight: 800; margin-top: 6px; }
+.card .best span { background: var(--six); border: 2px solid var(--ink); border-radius: 6px; padding: 0 6px; }
+.card .tag {
+  position: absolute; top: 10px; right: 10px; z-index: 1;
+  font-size: 12px; font-weight: 800; padding: 2px 8px; border: 2px solid var(--ink); border-radius: 8px; background: var(--mint);
+}
+
+.foot { text-align: center; color: #fff; padding: 0 20px 40px; font-weight: 700; opacity: .85; font-size: 14px; }
+.foot kbd { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 6px; padding: 0 6px; font-family: var(--meme); font-size: 15px; }
+
+/* ---------- экран игры ---------- */
+.game-screen {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; flex-direction: column;
+  background: var(--bg) radial-gradient(rgba(255, 255, 255, .1) 2px, transparent 2.5px) 0 0 / 26px 26px;
+  animation: slidein .22s ease-out;
+}
+@keyframes slidein { from { opacity: 0; transform: translateY(24px); } }
+.game-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  background: var(--paper);
+  border-bottom: 3px solid var(--ink);
+  flex: none;
+}
+.game-bar .gtitle { font-family: var(--meme); font-size: 26px; text-transform: uppercase; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.game-bar .score { font-family: var(--meme); font-size: 26px; padding: 2px 12px; background: var(--six); border: 3px solid var(--ink); border-radius: 10px; font-variant-numeric: tabular-nums; min-width: 64px; text-align: center; }
+.game-bar .bestv { font-size: 13px; color: var(--muted); font-weight: 700; text-align: right; line-height: 1.1; }
+.game-bar .bestv b { display: block; color: var(--ink); font-family: var(--meme); font-weight: 400; font-size: 18px; }
+.game-body { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.game-root { position: absolute; inset: 0; }
+
+.overlay {
+  position: absolute; inset: 0; z-index: 20;
+  display: grid; place-items: center;
+  background: rgba(23, 18, 31, .45);
+  padding: 20px;
+}
+.overlay .panel { padding: 24px 26px; max-width: 440px; width: 100%; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; transform: rotate(-1deg); }
+.overlay h3 { margin: 0; font-size: 44px; line-height: 1; }
+.overlay .result { font-family: var(--meme); font-size: 64px; line-height: 1; color: var(--seven); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+.overlay p { margin: 0; line-height: 1.4; }
+.overlay .new-best { background: var(--mint); border: 3px solid var(--ink); border-radius: 10px; padding: 2px 10px; font-weight: 800; transform: rotate(2deg); }
+.overlay .btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+.overlay .mini-varya { width: 120px; }
+
+/* ---------- эффекты ---------- */
+.fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; }
+.fx-pop {
+  position: absolute; translate: -50% -50%;
+  font-family: var(--meme); line-height: 1;
+  -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--ink);
+  animation: fxpop .9s ease-out forwards;
+  white-space: nowrap;
+}
+@keyframes fxpop {
+  0% { transform: scale(.3) rotate(var(--r)); opacity: 1; }
+  20% { transform: scale(1.15) rotate(var(--r)); }
+  35% { transform: scale(1) rotate(var(--r)); opacity: 1; }
+  100% { transform: translateY(-80px) scale(.95) rotate(var(--r)); opacity: 0; }
+}
+.fx-confetti {
+  position: absolute; width: 12px; height: 8px; border: 2px solid var(--ink); border-radius: 2px;
+  animation: confetti 1.4s cubic-bezier(.2, .7, .4, 1) forwards;
+}
+.fx-confetti.num { width: auto; height: auto; border: 0; font-family: var(--meme); font-size: 30px; -webkit-text-stroke: 1.5px var(--ink); paint-order: stroke fill; }
+@keyframes confetti {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 420px)) rotate(var(--rot)); opacity: 0; }
+}
+.fx-shake { animation: shake .35s; }
+@keyframes shake {
+  20% { transform: translate(-8px, 2px) rotate(-1deg); }
+  40% { transform: translate(7px, -3px) rotate(1deg); }
+  60% { transform: translate(-5px, 2px); }
+  80% { transform: translate(3px, -1px); }
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 120;
+  translate: -50% 140%;
+  padding: 12px 18px; font-weight: 800; max-width: calc(100vw - 32px); text-align: center;
+  transition: translate .25s cubic-bezier(.3, 1.4, .5, 1);
+}
+.toast.show { translate: -50% 0; }
+
+.dragging::after {
+  content: "КИДАЙ!"; position: fixed; inset: 14px; z-index: 200;
+  display: grid; place-items: center;
+  font-family: var(--meme); font-size: clamp(60px, 14vw, 180px); color: var(--six);
+  -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill;
+  border: 6px dashed var(--six); border-radius: 30px;
+  background: rgba(23, 18, 31, .55);
+  pointer-events: none;
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- узкие экраны ---------- */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; gap: 12px; }
+  .stage { min-height: 0; }
+  .varya-wrap { width: min(100%, 440px); }
+  .player { transform: none; }
+  .counter { font-size: 12px; }
+  .counter b { font-size: 20px; }
+}
+@media (max-width: 520px) {
+  .top { padding: 12px 16px 0; }
+  .hero, .games { padding-left: 16px; padding-right: 16px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card .art { height: 96px; }
+  .card .title { font-size: 20px; }
+  .card .desc { display: none; }
+  .game-bar .bestv { display: none; }
+  .game-bar .gtitle { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rays { animation: none; }
+  .card, .card:hover { transform: none; }
+}
+
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<script data-src="js/core.js">
+/* Варя 67 - ядро: утилиты, хранилище, шина событий, звук, mp3-плеер с бит-детектором, эффекты. */
+(function () {
+  "use strict";
+  const V = (window.V = {});
+
+  V.params = new URLSearchParams(location.search);
+  V.silent = V.params.has("silent");
+  V.reducedMotion = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  /* ---------- DOM ---------- */
+  V.h = function (tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    if (attrs) {
+      for (const k in attrs) {
+        const v = attrs[k];
+        if (v == null || v === false) continue;
+        if (k === "class") el.className = v;
+        else if (k === "style" && typeof v === "object") Object.assign(el.style, v);
+        else if (k === "html") el.innerHTML = v;
+        else if (k === "text") el.textContent = v;
+        else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v);
+        else el.setAttribute(k, v === true ? "" : v);
+      }
+    }
+    for (const c of kids.flat()) {
+      if (c == null || c === false) continue;
+      el.appendChild(typeof c === "string" || typeof c === "number" ? document.createTextNode(String(c)) : c);
+    }
+    return el;
+  };
+
+  /* ---------- утилиты ---------- */
+  V.util = {
+    clamp: (v, a, b) => Math.max(a, Math.min(b, v)),
+    lerp: (a, b, t) => a + (b - a) * t,
+    rand: (a, b) => a + Math.random() * (b - a),
+    randi: (a, b) => Math.floor(a + Math.random() * (b - a + 1)),
+    pick: (arr) => arr[Math.floor(Math.random() * arr.length)],
+    shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    },
+    // plural(5, ["раз", "раза", "раз"])
+    plural(n, forms) {
+      const a = Math.abs(n) % 100, b = a % 10;
+      if (a > 10 && a < 20) return forms[2];
+      if (b > 1 && b < 5) return forms[1];
+      if (b === 1) return forms[0];
+      return forms[2];
+    },
+    fmtTime(s) {
+      s = Math.max(0, Math.floor(s || 0));
+      return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    },
+    fmtNum: (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " "),
+  };
+
+  /* ---------- хранилище ---------- */
+  V.store = {
+    get(key, def) {
+      try {
+        const raw = localStorage.getItem("v67:" + key);
+        return raw == null ? def : JSON.parse(raw);
+      } catch (e) { return def; }
+    },
+    set(key, val) {
+      try { localStorage.setItem("v67:" + key, JSON.stringify(val)); } catch (e) { /* приватный режим - живём без памяти */ }
+    },
+  };
+
+  /* ---------- шина ---------- */
+  const handlers = {};
+  V.bus = {
+    on(evt, fn) {
+      (handlers[evt] || (handlers[evt] = new Set())).add(fn);
+      return () => handlers[evt] && handlers[evt].delete(fn);
+    },
+    emit(evt, data) {
+      if (!handlers[evt]) return;
+      for (const fn of [...handlers[evt]]) {
+        try { fn(data); } catch (e) { console.error("[bus " + evt + "]", e); }
+      }
+    },
+  };
+
+  /* ---------- IndexedDB: трек живёт между запусками ---------- */
+  const idb = {
+    open() {
+      return new Promise((res, rej) => {
+        if (!window.indexedDB) return rej(new Error("no idb"));
+        const r = indexedDB.open("varya67", 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("kv");
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      });
+    },
+    async get(key) {
+      const db = await idb.open();
+      return new Promise((res, rej) => {
+        const r = db.transaction("kv").objectStore("kv").get(key);
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      });
+    },
+    async set(key, val) {
+      const db = await idb.open();
+      return new Promise((res, rej) => {
+        const tx = db.transaction("kv", "readwrite");
+        tx.objectStore("kv").put(val, key);
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+      });
+    },
+  };
+  V.idb = idb;
+
+  /* =====================================================================
+     ЗВУК
+     ===================================================================== */
+  const A = (V.audio = {
+    ctx: null, master: null, musicGain: null, sfxGain: null, analyser: null,
+    track: null,          // { name, buffer, duration, bpm, offset, env, hop }
+    playing: false,
+    loop: true,
+    _src: null, _startCtx: 0, _startPos: 0, _pausedAt: 0,
+  });
+
+  A.ensure = function () {
+    if (A.ctx) return A.ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      A.ctx = new AC();
+    } catch (e) { return null; }
+    A.master = A.ctx.createGain();
+    A.master.gain.value = V.silent ? 0 : 1;
+    A.master.connect(A.ctx.destination);
+    A.musicGain = A.ctx.createGain();
+    A.musicGain.gain.value = V.store.get("vol", 0.85);
+    A.analyser = A.ctx.createAnalyser();
+    A.analyser.fftSize = 1024;
+    A.analyser.smoothingTimeConstant = 0.6;
+    A.musicGain.connect(A.analyser);
+    A.analyser.connect(A.master);
+    A.sfxGain = A.ctx.createGain();
+    A.sfxGain.gain.value = V.store.get("sfx", true) ? 0.5 : 0;
+    A.sfxGain.connect(A.master);
+    return A.ctx;
+  };
+
+  // браузер пускает звук только после жеста пользователя
+  A.unlock = function () {
+    const ctx = A.ensure();
+    if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+    return ctx;
+  };
+  ["pointerdown", "keydown", "touchstart"].forEach((e) => window.addEventListener(e, A.unlock, { passive: true }));
+
+  A.setVolume = function (v) {
+    V.store.set("vol", v);
+    if (A.ensure()) A.musicGain.gain.setTargetAtTime(v, A.ctx.currentTime, 0.02);
+  };
+  A.volume = () => V.store.get("vol", 0.85);
+  A.setSfx = function (on) {
+    V.store.set("sfx", on);
+    if (A.ensure()) A.sfxGain.gain.value = on ? 0.5 : 0;
+  };
+  A.sfxOn = () => V.store.get("sfx", true);
+
+  /* ---------- мелкие синтезированные звуки (не музыка) ---------- */
+  function blip(freq, dur, { type = "square", gain = 0.25, slide = 0, delay = 0, attack = 0.004 } = {}) {
+    const ctx = A.ensure();
+    if (!ctx || !A.sfxOn()) return;
+    const t = ctx.currentTime + delay;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, freq * slide), t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain, t + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(A.sfxGain);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+  function noise(dur, { gain = 0.2, freq = 1200, delay = 0 } = {}) {
+    const ctx = A.ensure();
+    if (!ctx || !A.sfxOn()) return;
+    const t = ctx.currentTime + delay;
+    const len = Math.ceil(ctx.sampleRate * dur);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = buf; f.type = "bandpass"; f.frequency.value = freq; g.gain.value = gain;
+    s.connect(f); f.connect(g); g.connect(A.sfxGain);
+    s.start(t);
+  }
+  const SFX = {
+    click: () => blip(900, 0.05, { type: "triangle", gain: 0.18 }),
+    pop: () => blip(520, 0.09, { type: "sine", gain: 0.3, slide: 2.2 }),
+    six: () => { blip(392, 0.12, { type: "square", gain: 0.14 }); blip(784, 0.08, { type: "sine", gain: 0.12 }); },
+    seven: () => { blip(440, 0.12, { type: "square", gain: 0.14 }); blip(880, 0.08, { type: "sine", gain: 0.12 }); },
+    coin: () => { blip(988, 0.07, { type: "square", gain: 0.13 }); blip(1319, 0.16, { type: "square", gain: 0.13, delay: 0.07 }); },
+    jump: () => blip(330, 0.14, { type: "square", gain: 0.12, slide: 2 }),
+    hit: () => { blip(180, 0.08, { type: "square", gain: 0.2, slide: 0.5 }); noise(0.06, { gain: 0.15, freq: 2400 }); },
+    miss: () => blip(220, 0.22, { type: "sawtooth", gain: 0.1, slide: 0.5 }),
+    boom: () => { noise(0.45, { gain: 0.45, freq: 300 }); blip(110, 0.4, { type: "sine", gain: 0.35, slide: 0.3 }); },
+    flag: () => { blip(660, 0.06, { type: "triangle", gain: 0.2 }); blip(990, 0.08, { type: "triangle", gain: 0.2, delay: 0.05 }); },
+    win: () => [523, 659, 784, 1047].forEach((f, i) => blip(f, 0.16, { type: "square", gain: 0.12, delay: i * 0.09 })),
+    lose: () => [392, 330, 262, 196].forEach((f, i) => blip(f, 0.2, { type: "triangle", gain: 0.18, delay: i * 0.12 })),
+    meow() {
+      const ctx = A.ensure();
+      if (!ctx || !A.sfxOn()) return;
+      const t = ctx.currentTime;
+      const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+      o.type = "sawtooth";
+      o.frequency.setValueAtTime(520, t);
+      o.frequency.linearRampToValueAtTime(820, t + 0.12);
+      o.frequency.linearRampToValueAtTime(480, t + 0.42);
+      f.type = "bandpass"; f.Q.value = 3;
+      f.frequency.setValueAtTime(900, t);
+      f.frequency.linearRampToValueAtTime(1800, t + 0.15);
+      f.frequency.linearRampToValueAtTime(700, t + 0.42);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.35, t + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      o.connect(f); f.connect(g); g.connect(A.sfxGain);
+      o.start(t); o.stop(t + 0.5);
+    },
+  };
+  A.sfx = function (name) {
+    try { SFX[name] && SFX[name](); } catch (e) { /* звук не критичен */ }
+  };
+
+  /* ---------- анализ трека: огибающая атак + BPM + фаза первой доли ---------- */
+  const HOP = 0.01; // 10 мс
+
+  function onsetEnvelope(buffer) {
+    const sr = buffer.sampleRate;
+    const c0 = buffer.getChannelData(0);
+    const c1 = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : null;
+    const hop = Math.round(sr * HOP);
+    const n = Math.floor(c0.length / hop);
+    const low = new Float32Array(n), full = new Float32Array(n);
+    const a = 1 - Math.exp((-2 * Math.PI * 160) / sr);
+    let lp = 0;
+    for (let i = 0; i < n; i++) {
+      let sl = 0, sf = 0;
+      const base = i * hop;
+      for (let j = 0; j < hop; j++) {
+        const s = c1 ? (c0[base + j] + c1[base + j]) * 0.5 : c0[base + j];
+        lp += a * (s - lp);
+        sl += lp * lp;
+        sf += s * s;
+      }
+      low[i] = Math.log1p(200 * Math.sqrt(sl / hop));
+      full[i] = Math.log1p(200 * Math.sqrt(sf / hop));
+    }
+    const env = new Float32Array(n);
+    for (let i = 1; i < n; i++) {
+      env[i] = Math.max(0, low[i] - low[i - 1]) * 1.4 + Math.max(0, full[i] - full[i - 1]);
+    }
+    // вычитаем скользящее среднее (0.6 с), чтобы остались именно удары
+    const W = 30;
+    const out = new Float32Array(n);
+    let sum = 0;
+    for (let i = 0; i < n; i++) {
+      sum += env[i];
+      if (i >= 2 * W) sum -= env[i - 2 * W];
+      const c = i - W;
+      if (c >= 0) out[c] = Math.max(0, env[c] - sum / (2 * W));
+    }
+    let mx = 1e-9;
+    for (let i = 0; i < n; i++) if (out[i] > mx) mx = out[i];
+    for (let i = 0; i < n; i++) out[i] /= mx;
+    return out;
+  }
+
+  // сумма огибающей по сетке с периодом p (в хопах) и сдвигом o; линейная интерполяция
+  function combAt(env, p, o) {
+    let s = 0, k = 0;
+    for (let t = o; t < env.length - 1; t += p) {
+      const i = Math.floor(t), f = t - i;
+      s += env[i] * (1 - f) + env[i + 1] * f;
+      k++;
+    }
+    return k ? s / k : 0;
+  }
+  function bestPhase(env, p) {
+    let best = 0, bo = 0;
+    for (let o = 0; o < p; o += 0.5) {
+      const s = combAt(env, p, o);
+      if (s > best) { best = s; bo = o; }
+    }
+    return { score: best, offset: bo };
+  }
+
+  function detectTempo(env) {
+    const n = env.length;
+    const minL = Math.floor(60 / 200 / HOP), maxL = Math.ceil(60 / 60 / HOP);
+    const ac = new Float32Array(maxL * 2 + 2);
+    for (let L = minL >> 1; L <= maxL * 2 + 1; L++) {
+      let s = 0;
+      for (let i = 0; i + L < n; i++) s += env[i] * env[i + L];
+      ac[L] = s / (n - L);
+    }
+    // гармонический гребень + мягкий приоритет темпа около 125 BPM
+    let bestL = minL, bestS = -1;
+    for (let L = minL; L <= maxL; L++) {
+      const bpm = 60 / (L * HOP);
+      const prior = Math.exp(-0.5 * Math.pow(Math.log2(bpm / 125) / 0.9, 2));
+      const s = (ac[L] + 0.5 * ac[2 * L] + 0.25 * (ac[Math.round(L / 2)] || 0)) * (0.6 + 0.4 * prior);
+      if (s > bestS) { bestS = s; bestL = L; }
+    }
+    // точная подстройка периода по всей песне, чтобы бит не уплывал к концу
+    let best = { p: bestL, score: -1, offset: 0 };
+    for (let p = bestL - 1.2; p <= bestL + 1.2; p += 0.02) {
+      const r = bestPhase(env, p);
+      if (r.score > best.score) best = { p, score: r.score, offset: r.offset };
+    }
+    return { bpm: 60 / (best.p * HOP), offset: best.offset * HOP };
+  }
+
+  A.analyze = function (buffer) {
+    const env = onsetEnvelope(buffer);
+    const t = detectTempo(env);
+    return { env, hop: HOP, bpm: t.bpm, offset: t.offset };
+  };
+
+  // переопределение темпа (×2, ÷2, тап) хранится на трек
+  function tempoKey(name, dur) { return "tempo:" + name + ":" + Math.round(dur); }
+
+  A.setTrack = async function (name, arrayBuffer, { save = true } = {}) {
+    const ctx = A.ensure();
+    if (!ctx) throw new Error("Web Audio недоступен");
+    A.stop();
+    V.bus.emit("track:loading", { name });
+    // decodeAudioData забирает буфер себе, для сохранения нужна копия
+    const keep = save ? arrayBuffer.slice(0) : null;
+    const buffer = await new Promise((res, rej) => {
+      const p = ctx.decodeAudioData(arrayBuffer, res, rej);
+      if (p && p.then) p.then(res, rej);
+    });
+    // анализ в следующем тике, чтобы UI успел показать «слушаю...»
+    await new Promise((r) => setTimeout(r, 30));
+    const an = A.analyze(buffer);
+    const over = V.store.get(tempoKey(name, buffer.duration), null);
+    A.track = {
+      name, buffer, duration: buffer.duration,
+      env: an.env, hop: an.hop,
+      detectedBpm: an.bpm,
+      bpm: over ? over.bpm : an.bpm,
+      offset: over ? over.offset : an.offset,
+    };
+    A._pausedAt = 0;
+    if (keep) idb.set("track", { name, data: keep }).catch(() => {});
+    V.store.set("hasTrack", true);
+    V.bus.emit("track", A.track);
+    return A.track;
+  };
+
+  A.loadFile = async function (file) {
+    if (!file) return null;
+    const ok = /^audio\//.test(file.type) || /\.(mp3|m4a|aac|ogg|oga|wav|flac|opus|webm)$/i.test(file.name);
+    if (!ok) throw new Error("Это не похоже на музыку. Нужен mp3 (или m4a/ogg/wav).");
+    const ab = await file.arrayBuffer();
+    const name = file.name.replace(/\.[^.]+$/, "");
+    return A.setTrack(name, ab);
+  };
+
+  A.restore = async function () {
+    try {
+      const rec = await idb.get("track");
+      if (!rec || !rec.data) return null;
+      return await A.setTrack(rec.name, rec.data.slice(0), { save: false });
+    } catch (e) {
+      console.warn("трек не восстановился", e);
+      return null;
+    }
+  };
+
+  A.setTempo = function (bpm, offset) {
+    const t = A.track;
+    if (!t) return;
+    t.bpm = V.util.clamp(bpm, 40, 260);
+    if (offset != null) t.offset = offset;
+    V.store.set(tempoKey(t.name, t.duration), { bpm: t.bpm, offset: t.offset });
+    V.bus.emit("tempo", t);
+  };
+  A.resetTempo = function () {
+    const t = A.track;
+    if (!t) return;
+    const r = A.analyze(t.buffer);
+    t.bpm = r.bpm; t.offset = r.offset;
+    V.store.set(tempoKey(t.name, t.duration), null);
+    V.bus.emit("tempo", t);
+  };
+
+  /* ---------- транспорт ---------- */
+  // play(pos = с паузы, delay = через сколько секунд реально зазвучит)
+  A.play = function (pos, delay = 0) {
+    const ctx = A.unlock();
+    if (!ctx || !A.track) return;
+    if (A._src) A._killSrc();
+    const p = V.util.clamp(pos == null ? A._pausedAt : pos, 0, A.track.duration - 0.05);
+    const src = ctx.createBufferSource();
+    src.buffer = A.track.buffer;
+    src.connect(A.musicGain);
+    const when = ctx.currentTime + Math.max(0, delay);
+    src.start(when, p);
+    A._src = src;
+    A._startCtx = when;
+    A._startPos = p;
+    A.playing = true;
+    src.onended = () => {
+      if (A._src !== src) return;
+      A._src = null;
+      A.playing = false;
+      A._pausedAt = 0;
+      if (A.loop && !A._noLoop) A.play(0);
+      else V.bus.emit("transport", { playing: false, ended: true });
+    };
+    V.bus.emit("transport", { playing: true });
+  };
+  A._killSrc = function () {
+    const s = A._src;
+    A._src = null;
+    try { s.onended = null; s.stop(); } catch (e) { /* уже остановлен */ }
+  };
+  A.pause = function () {
+    if (!A.playing) return;
+    A._pausedAt = A.time();
+    A._killSrc();
+    A.playing = false;
+    V.bus.emit("transport", { playing: false });
+  };
+  A.stop = function () {
+    if (A._src) A._killSrc();
+    A.playing = false;
+    A._pausedAt = 0;
+    V.bus.emit("transport", { playing: false });
+  };
+  A.toggle = function () { A.playing ? A.pause() : A.play(); };
+  A.seek = function (pos) {
+    if (!A.track) return;
+    if (A.playing) A.play(pos);
+    else { A._pausedAt = V.util.clamp(pos, 0, A.track.duration); V.bus.emit("transport", { playing: false }); }
+  };
+  // позиция в треке (может быть отрицательной во время отсчёта перед стартом)
+  A.time = function () {
+    if (!A.track) return 0;
+    if (!A.playing || !A.ctx) return A._pausedAt;
+    return A._startPos + (A.ctx.currentTime - A._startCtx);
+  };
+  // задержка вывода звука: то, что мы «видим», должно совпадать с тем, что слышно
+  A.latency = function () {
+    if (!A.ctx) return 0;
+    return (A.ctx.outputLatency || 0) + (A.ctx.baseLatency || 0);
+  };
+  A.heardTime = () => A.time() - (A.playing ? A.latency() : 0);
+
+  // информация о доле для анимаций. Без музыки Варя лениво качается на 67 BPM, конечно же
+  const IDLE_BPM = 67;
+  A.beat = function () {
+    const t = A.track;
+    if (t && A.playing) {
+      const bl = 60 / t.bpm;
+      const f = (A.heardTime() - t.offset) / bl;
+      return { bpm: t.bpm, beatLen: bl, beat: f, index: Math.floor(f), phase: f - Math.floor(f), live: true };
+    }
+    const bl = 60 / IDLE_BPM;
+    const f = performance.now() / 1000 / bl;
+    return { bpm: IDLE_BPM, beatLen: bl, beat: f, index: Math.floor(f), phase: f - Math.floor(f), live: false };
+  };
+
+  // громкость низов прямо сейчас 0..1 (для подпрыгиваний)
+  let fbuf = null;
+  A.level = function () {
+    if (!A.analyser || !A.playing) return 0;
+    if (!fbuf) fbuf = new Uint8Array(A.analyser.frequencyBinCount);
+    A.analyser.getByteFrequencyData(fbuf);
+    let s = 0;
+    for (let i = 1; i < 14; i++) s += fbuf[i];
+    return s / (13 * 255);
+  };
+
+  /* ---------- общий тикер и событие beat ---------- */
+  let lastIndex = null, lastLive = null, lastTs = performance.now();
+  function tick(ts) {
+    const dt = Math.min(0.1, (ts - lastTs) / 1000);
+    lastTs = ts;
+    const b = A.beat();
+    if (b.live !== lastLive) { lastIndex = b.index; lastLive = b.live; }
+    else if (b.index !== lastIndex) {
+      // пропуски (после перемотки) не спамим
+      if (b.index === lastIndex + 1) V.bus.emit("beat", { index: b.index, side: (b.index & 1) ? 7 : 6, live: b.live, bpm: b.bpm });
+      lastIndex = b.index;
+    }
+    V.bus.emit("frame", { dt, ts, beat: b });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  V.onBeat = (fn) => V.bus.on("beat", fn);
+  V.onFrame = (fn) => V.bus.on("frame", fn);
+
+  /* =====================================================================
+     ЭФФЕКТЫ
+     ===================================================================== */
+  let fxLayer = null;
+  function layer() {
+    if (!fxLayer) {
+      fxLayer = V.h("div", { class: "fx-layer", "aria-hidden": "true" });
+      document.body.appendChild(fxLayer);
+    }
+    return fxLayer;
+  }
+  V.fx = {
+    // большая цифра/надпись, которая выпрыгивает и улетает вверх
+    pop(x, y, text, { color = "var(--six)", size = 64, rot } = {}) {
+      const el = V.h("div", { class: "fx-pop", text });
+      const r = rot == null ? V.util.rand(-14, 14) : rot;
+      el.style.cssText = `left:${x}px;top:${y}px;font-size:${size}px;color:${color};--r:${r}deg`;
+      layer().appendChild(el);
+      setTimeout(() => el.remove(), 900);
+    },
+    confetti(n = 80, { x = innerWidth / 2, y = innerHeight / 3 } = {}) {
+      if (V.reducedMotion) n = Math.min(n, 20);
+      const colors = ["#ffd60a", "#ff4fa3", "#3df5b0", "#ffffff", "#ff8a1f", "#7cc4ff"];
+      for (let i = 0; i < n; i++) {
+        const el = V.h("div", { class: "fx-confetti" });
+        const isNum = Math.random() < 0.35;
+        if (isNum) { el.textContent = Math.random() < 0.5 ? "6" : "7"; el.classList.add("num"); }
+        const ang = V.util.rand(0, Math.PI * 2), sp = V.util.rand(160, 520);
+        el.style.cssText =
+          `left:${x}px;top:${y}px;background:${isNum ? "none" : V.util.pick(colors)};color:${V.util.pick(colors)};` +
+          `--dx:${Math.cos(ang) * sp}px;--dy:${Math.sin(ang) * sp - 180}px;--rot:${V.util.rand(-720, 720)}deg;` +
+          `animation-duration:${V.util.rand(0.9, 1.6)}s`;
+        layer().appendChild(el);
+        setTimeout(() => el.remove(), 1700);
+      }
+    },
+    shake(el, cls = "fx-shake") {
+      if (!el || V.reducedMotion) return;
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+    },
+  };
+
+  /* ---------- маленький тост ---------- */
+  V.toast = function (text, ms = 2600) {
+    const el = V.h("div", { class: "toast sticker", text });
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add("show"));
+    setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 300); }, ms);
+  };
+
+  /* ---------- счётчик 6-7 (сколько раз Варя сделала 67) ---------- */
+  V.count67 = {
+    get: () => V.store.get("count67", 0),
+    add(n = 1) {
+      const v = V.store.get("count67", 0) + n;
+      V.store.set("count67", v);
+      V.bus.emit("count67", v);
+      return v;
+    },
+  };
+})();
+
+</script>
+<script data-src="js/varya.js">
+/* Варя 67 - сама Варя: SVG-рисунок, живая анимация под бит и спрайты для canvas-игр.
+   Окрас взят из Котосферы: кремовая шерсть, белая грудка и носочки, зелёные глаза. */
+(function () {
+  "use strict";
+  const { clamp, rand } = V.util;
+
+  const C = {
+    fur: "#f8d4a4", furLight: "#fff4e4", furShade: "#e0a265",
+    stripes: "#e5a25c", chest: "#fffdf8", paws: "#fffdf8",
+    eyes: "#8edd66", eyesDeep: "#25864a", nose: "#ffa3b4", innerEar: "#ffc4cf", pads: "#ffb1c2",
+    whiskers: "#d9a679", line: "#7a4a24", blush: "#ff9db0",
+    toy: "#ff8a1f", toyDark: "#d9620a",
+  };
+  V.varyaColors = C;
+
+  let uidN = 0;
+  const f1 = (n) => Math.round(n * 10) / 10;
+
+  /* ---------- геометрия лапок ----------
+     s = -1 левая (зрителю), +1 правая. lift = -1 (вниз) .. 1 (вверх).
+     Жест 67: локти у тела, предплечья вперёд-в стороны, ладошки вверх, лапки по очереди «взвешивают». */
+  function armGeom(s, lift) {
+    const S = [200 + s * 52, 290];
+    const E = [200 + s * 96, 352 + lift * 4];
+    const P = [200 + s * 132, 318 - lift * 58];
+    const mid = [E[0] + (P[0] - E[0]) * 0.45, E[1] + (P[1] - E[1]) * 0.45];
+    return { S, E, P, mid };
+  }
+  function armD(g) {
+    return `M${f1(g.S[0])} ${f1(g.S[1])}Q${f1(g.E[0] - 6 * Math.sign(g.E[0] - 200))} ${f1(g.E[1] + 8)} ${f1(g.E[0])} ${f1(g.E[1])}L${f1(g.P[0])} ${f1(g.P[1])}`;
+  }
+  function sockD(g) {
+    return `M${f1(g.mid[0])} ${f1(g.mid[1])}L${f1(g.P[0])} ${f1(g.P[1])}`;
+  }
+
+  // ладошка вверх: белая варежка, сверху розовые подушечки
+  function pawSVG(cls) {
+    return (
+      `<g class="${cls}">` +
+      `<ellipse cx="0" cy="2" rx="25" ry="17" fill="${C.paws}" stroke="${C.line}" stroke-width="4"/>` +
+      `<path d="M-15 -8q5 -9 10 0M-5 -10q5 -9 10 0M5 -8q5 -9 10 0" fill="${C.paws}" stroke="${C.line}" stroke-width="3.2" stroke-linecap="round"/>` +
+      `<ellipse cx="0" cy="-1" rx="12" ry="5.5" fill="${C.pads}"/>` +
+      `<circle cx="-11" cy="-6" r="2.6" fill="${C.pads}"/><circle cx="0" cy="-8" r="2.6" fill="${C.pads}"/><circle cx="11" cy="-6" r="2.6" fill="${C.pads}"/>` +
+      `</g>`
+    );
+  }
+
+  // глаза зависят от настроения и запекаются прямо в SVG (спрайты для canvas не видят CSS)
+  const LID = { chill: 145, smug: 154, wow: 0, happy: 0, ouch: 0 };
+  function eyeSVG(cx, side, id, mood) {
+    const lash = `<path d="M${cx + side * 22} 150l${side * 9} -7" stroke="${C.line}" stroke-width="4" stroke-linecap="round"/>`;
+    if (mood === "happy") {
+      return `<g class="v-eye">` +
+        `<path d="M${cx - 19} 170Q${cx} 144 ${cx + 19} 170" fill="none" stroke="${C.line}" stroke-width="6" stroke-linecap="round"/>` + lash + `</g>`;
+    }
+    if (mood === "ouch") {
+      const d = side < 0 ? `M${cx - 14} 150L${cx + 12} 164L${cx - 14} 178` : `M${cx + 14} 150L${cx - 12} 164L${cx + 14} 178`;
+      return `<g class="v-eye"><path d="${d}" fill="none" stroke="${C.line}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+    }
+    const wow = mood === "wow";
+    const lid = LID[mood] || 0;
+    const cid = `ec${id}${side < 0 ? "l" : "r"}`;
+    return (
+      `<g class="v-eye">` +
+      `<clipPath id="${cid}"><ellipse cx="${cx}" cy="162" rx="23" ry="25"/></clipPath>` +
+      `<g class="v-eye-open">` +
+      `<ellipse cx="${cx}" cy="162" rx="23" ry="25" fill="#fff"/>` +
+      `<ellipse cx="${cx}" cy="163" rx="19" ry="21" fill="url(#iris${id})"/>` +
+      `<g class="v-pupil">` +
+      (wow ? `<ellipse cx="${cx}" cy="164" rx="12" ry="14" fill="#1d1a16"/>` : `<ellipse cx="${cx}" cy="164" rx="7" ry="15" fill="#1d1a16"/>`) +
+      `<circle cx="${cx + 6}" cy="153" r="5.5" fill="#fff"/><circle cx="${cx - 5}" cy="172" r="2.4" fill="#fff" opacity=".85"/></g>` +
+      // веко: «невозмутимое» лицо 67 - веки чуть прикрыты
+      (lid ? `<g clip-path="url(#${cid})"><rect x="${cx - 30}" y="128" width="60" height="${lid - 128}" fill="${C.fur}"/>` +
+        `<path d="M${cx - 30} ${lid}H${cx + 30}" stroke="${C.line}" stroke-width="4"/></g>` : "") +
+      `<ellipse cx="${cx}" cy="162" rx="23" ry="25" fill="none" stroke="${C.line}" stroke-width="4"/>` +
+      `</g>` + lash + `</g>`
+    );
+  }
+
+  /* opts: { lift: -1..1 (левая лапка вверх при +1), mood: "chill"|"smug"|"happy"|"wow"|"ouch",
+             head: true - только голова (для мелких спрайтов), toy: false - без игрушки, arms: "67"|"up"|"down" } */
+  function svg(opts = {}) {
+    const id = opts.id || "v" + ++uidN;
+    const lift = opts.lift == null ? 0.4 : opts.lift;
+    const mood = opts.mood || "chill";
+    const head = !!opts.head;
+    const toy = opts.toy !== false && !head;
+    let gl = armGeom(-1, lift), gr = armGeom(1, -lift);
+    if (opts.arms === "up") { gl = armGeom(-1, 1.25); gr = armGeom(1, 1.25); }
+    if (opts.arms === "down") { gl = armGeom(-1, -0.9); gr = armGeom(1, -0.9); }
+    const vb = head ? "86 22 228 252" : "0 0 400 470";
+
+    const defs =
+      `<defs>` +
+      `<radialGradient id="fur${id}" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="${C.furLight}"/><stop offset=".55" stop-color="${C.fur}"/><stop offset="1" stop-color="${C.furShade}"/></radialGradient>` +
+      `<radialGradient id="iris${id}" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#c9f59a"/><stop offset=".45" stop-color="${C.eyes}"/><stop offset="1" stop-color="${C.eyesDeep}"/></radialGradient>` +
+      `<radialGradient id="toy${id}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffb46a"/><stop offset="1" stop-color="${C.toyDark}"/></radialGradient>` +
+      `</defs>`;
+
+    const shadow = head ? "" : `<ellipse class="v-shadow" cx="200" cy="452" rx="128" ry="13" fill="#000" opacity=".22"/>`;
+
+    const tail = head ? "" :
+      `<g class="v-tail">` +
+      `<path d="M262 420C330 424 352 380 340 330C334 304 350 282 368 290" fill="none" stroke="${C.line}" stroke-width="34" stroke-linecap="round"/>` +
+      `<path d="M262 420C330 424 352 380 340 330C334 304 350 282 368 290" fill="none" stroke="url(#fur${id})" stroke-width="26" stroke-linecap="round"/>` +
+      `<path d="M330 402l14 -9M344 368l15 -3M343 333l15 1" stroke="${C.stripes}" stroke-width="7" stroke-linecap="round" opacity=".55"/>` +
+      `</g>`;
+
+    const body = head ? "" :
+      `<g class="v-body">` +
+      `<path d="M200 230C258 230 290 304 294 362C299 424 262 446 200 446C138 446 101 424 106 362C110 304 142 230 200 230Z" fill="url(#fur${id})" stroke="${C.line}" stroke-width="5"/>` +
+      `<path d="M120 330q16 4 22 16M114 362q16 2 24 14M280 330q-16 4 -22 16M286 362q-16 2 -24 14" fill="none" stroke="${C.stripes}" stroke-width="7" stroke-linecap="round" opacity=".5"/>` +
+      `<path d="M200 250C238 255 254 304 250 352C246 400 228 428 200 430C172 428 154 400 150 352C146 304 162 255 200 250Z" fill="${C.chest}"/>` +
+      `<path d="M182 300q6 6 0 12M218 300q-6 6 0 12M200 330q6 6 0 12" fill="none" stroke="#efd8bd" stroke-width="3" stroke-linecap="round"/>` +
+      // задние лапки
+      `<g><ellipse cx="156" cy="440" rx="34" ry="17" fill="${C.paws}" stroke="${C.line}" stroke-width="4.5"/>` +
+      `<path d="M142 432v10M156 430v12M170 432v10" stroke="#e7cfb4" stroke-width="3" stroke-linecap="round"/></g>` +
+      `<g><ellipse cx="244" cy="440" rx="34" ry="17" fill="${C.paws}" stroke="${C.line}" stroke-width="4.5"/>` +
+      `<path d="M230 432v10M244 430v12M258 432v10" stroke="#e7cfb4" stroke-width="3" stroke-linecap="round"/></g>` +
+      `</g>`;
+
+    // любимая вязаная оранжевая игрушка у лапок
+    const toySvg = !toy ? "" :
+      `<g class="v-toy" transform="translate(326 430)">` +
+      `<circle r="25" fill="url(#toy${id})" stroke="${C.line}" stroke-width="4"/>` +
+      `<path d="M-17 -8l4 5 4 -5 4 5 4 -5 4 5 4 -5 4 5 4 -5M-20 4l4 5 4 -5 4 5 4 -5 4 5 4 -5 4 5 4 -5 4 5 4 -5M-13 15l4 4 4 -4 4 4 4 -4 4 4 4 -4" fill="none" stroke="#fff3e0" stroke-width="2.2" stroke-linejoin="round" opacity=".7"/>` +
+      `<path d="M8 -24q12 -18 22 -6q-6 6 -16 8" fill="none" stroke="${C.toyDark}" stroke-width="4" stroke-linecap="round"/>` +
+      `</g>`;
+
+    const arm = (g, cls) =>
+      `<g class="v-arm ${cls}">` +
+      `<path class="v-arm-o" d="${armD(g)}" fill="none" stroke="${C.line}" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<path class="v-arm-f" d="${armD(g)}" fill="none" stroke="${C.fur}" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<path class="v-arm-s" d="${sockD(g)}" fill="none" stroke="${C.paws}" stroke-width="29" stroke-linecap="round"/>` +
+      `<g class="v-paw-pos" transform="translate(${f1(g.P[0])} ${f1(g.P[1] - 10)})">${pawSVG("v-paw")}</g>` +
+      `</g>`;
+    const arms = head ? "" : arm(gl, "v-arm-l") + arm(gr, "v-arm-r");
+
+    const ear = (s) => {
+      const x = (v) => 200 + s * v;
+      return (
+        `<g class="v-ear" data-side="${s}">` +
+        `<path d="M${x(92)} 140L${x(84)} 46Q${x(82)} 32 ${x(70)} 40L${x(18)} 96Z" fill="url(#fur${id})" stroke="${C.line}" stroke-width="5" stroke-linejoin="round"/>` +
+        `<path d="M${x(80)} 118L${x(77)} 62Q${x(76)} 54 ${x(68)} 60L${x(38)} 96Z" fill="${C.innerEar}"/>` +
+        `</g>`
+      );
+    };
+
+    const mouth = {
+      chill: `<path d="M200 204v7M200 211q-8 10 -17 4M200 211q8 10 17 4" fill="none" stroke="${C.line}" stroke-width="3.6" stroke-linecap="round"/>`,
+      smug: `<path d="M200 204v7M200 211q-8 9 -17 5M200 211q10 6 20 -1" fill="none" stroke="${C.line}" stroke-width="3.6" stroke-linecap="round"/>`,
+      happy: `<path d="M186 210q14 22 28 0Z" fill="#e8576f" stroke="${C.line}" stroke-width="3.6" stroke-linejoin="round"/><path d="M193 220q7 5 14 0" fill="#ff9aac"/>`,
+      wow: `<ellipse cx="200" cy="218" rx="9" ry="11" fill="#e8576f" stroke="${C.line}" stroke-width="3.6"/>`,
+      ouch: `<path d="M184 220q4 -8 8 0q4 -8 8 0q4 -8 8 0q4 -8 8 0" fill="none" stroke="${C.line}" stroke-width="3.6" stroke-linecap="round"/>`,
+    };
+
+    const headSvg =
+      `<g class="v-head">` +
+      ear(-1) + ear(1) +
+      `<path d="M92 178C92 104 144 80 200 80C256 80 308 104 308 178C308 240 260 266 200 266C140 266 92 240 92 178Z" fill="url(#fur${id})" stroke="${C.line}" stroke-width="5"/>` +
+      // тэбби-«М» на лбу и полоски на щеках
+      `<path d="M200 90v30M178 93l6 25M222 93l-6 25" stroke="${C.stripes}" stroke-width="7" stroke-linecap="round" opacity=".6"/>` +
+      `<path d="M98 168q14 2 22 10M98 190q14 0 22 6M302 168q-14 2 -22 10M302 190q-14 0 -22 6" fill="none" stroke="${C.stripes}" stroke-width="6" stroke-linecap="round" opacity=".5"/>` +
+      // белая мордочка
+      `<path d="M200 168C214 168 222 182 224 190C248 186 262 204 254 222C246 242 220 250 200 250C180 250 154 242 146 222C138 204 152 186 176 190C178 182 186 168 200 168Z" fill="${C.chest}"/>` +
+      `<ellipse class="v-blush" cx="130" cy="210" rx="17" ry="9" fill="${C.blush}" opacity=".45"/>` +
+      `<ellipse class="v-blush" cx="270" cy="210" rx="17" ry="9" fill="${C.blush}" opacity=".45"/>` +
+      eyeSVG(155, -1, id, mood) + eyeSVG(245, 1, id, mood) +
+      `<path d="M188 192Q200 186 212 192Q207 203 200 205Q193 203 188 192Z" fill="${C.nose}" stroke="${C.line}" stroke-width="3" stroke-linejoin="round"/>` +
+      `<g class="v-mouth">${mouth[mood] || mouth.chill}</g>` +
+      `<g stroke="${C.whiskers}" stroke-width="2.6" stroke-linecap="round" opacity=".9">` +
+      `<path d="M160 208L84 196M160 216L82 218M162 224L90 240M240 208L316 196M240 216L318 218M238 224L310 240"/></g>` +
+      `</g>`;
+
+    const cls = `varya mood-${mood}`;
+    return (
+      `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="Варя">` +
+      defs + shadow + tail + toySvg + `<g class="v-all">` + body + headSvg + arms + `</g>` + `</svg>`
+    );
+  }
+
+  /* ---------- живая Варя ---------- */
+  function create(mount, opts = {}) {
+    mount.innerHTML = svg({ lift: 0 });
+    const root = mount.querySelector("svg");
+    const q = (s) => root.querySelector(s);
+    const parts = {
+      all: q(".v-all"), head: q(".v-head"), tail: q(".v-tail"), toy: q(".v-toy"), shadow: q(".v-shadow"),
+      arms: [-1, 1].map((s) => {
+        const g = q(s < 0 ? ".v-arm-l" : ".v-arm-r");
+        return { s, o: g.querySelector(".v-arm-o"), f: g.querySelector(".v-arm-f"), k: g.querySelector(".v-arm-s"), p: g.querySelector(".v-paw-pos") };
+      }),
+      ears: [...root.querySelectorAll(".v-ear")],
+      pupils: [...root.querySelectorAll(".v-pupil")],
+      mood: "chill",
+    };
+    const svgId = root.querySelector("radialGradient").id.replace(/^fur/, "");
+    const headCache = {};
+    const tmp = document.createElement("div");
+    function headFor(m) {
+      if (!headCache[m]) {
+        tmp.innerHTML = svg({ mood: m, head: true, id: svgId });
+        headCache[m] = tmp.querySelector(".v-head").innerHTML;
+      }
+      return headCache[m];
+    }
+
+    const st = {
+      mood: "chill", moodUntil: 0, baseMood: "chill",
+      blinkAt: performance.now() + 2500, blinkT: 0,
+      override: null,   // {lift, until} - ручное управление лапками (ритм-игра, клики)
+      jump: 0, look: [0, 0], earFlick: 0, energy: 0, amp: 1,
+    };
+
+    function setMood(m, ms) {
+      if (ms) { st.mood = m; st.moodUntil = performance.now() + ms; }
+      else { st.baseMood = m; if (!st.moodUntil) st.mood = m; }
+      if (parts.mood === st.mood) return;
+      parts.mood = st.mood;
+      root.setAttribute("class", "varya mood-" + st.mood + (st.blink ? " blink" : ""));
+      parts.head.innerHTML = headFor(st.mood);
+      parts.ears = [...parts.head.querySelectorAll(".v-ear")];
+      parts.pupils = [...parts.head.querySelectorAll(".v-pupil")];
+    }
+
+    function setArms(liftL) {
+      for (const a of parts.arms) {
+        const g = armGeom(a.s, a.s < 0 ? liftL : -liftL);
+        const d = armD(g);
+        a.o.setAttribute("d", d);
+        a.f.setAttribute("d", d);
+        a.k.setAttribute("d", sockD(g));
+        a.p.setAttribute("transform", `translate(${f1(g.P[0])} ${f1(g.P[1] - 10)}) rotate(${f1(a.s * (a.s < 0 ? liftL : -liftL) * -8)})`);
+      }
+    }
+
+    function frame({ dt, beat }) {
+      const now = performance.now();
+      if (st.moodUntil && now > st.moodUntil) { st.moodUntil = 0; setMood(st.baseMood); }
+
+      // моргание
+      if (now > st.blinkAt) {
+        st.blink = true; root.classList.add("blink");
+        st.blinkAt = now + rand(2200, 5200);
+        setTimeout(() => { st.blink = false; root.classList.remove("blink"); }, 130);
+      }
+
+      const lvl = V.audio.level();
+      st.energy += (lvl - st.energy) * Math.min(1, dt * 8);
+      const live = beat.live;
+      const amp = st.amp * (live ? 1 : 0.55);
+      // лапки: косинус по доле, «прилипает» к крайним точкам - так выглядит жест взвешивания
+      let c = Math.cos(Math.PI * beat.beat);
+      c = Math.sign(c) * Math.pow(Math.abs(c), 0.55);
+      let lift = c * amp;
+      if (st.override && now < st.override.until) lift = st.override.lift;
+      else st.override = null;
+      setArms(V.reducedMotion ? lift * 0.5 : lift);
+
+      // кивок на каждую долю + общее «качание»
+      const hit = Math.exp(-beat.phase * 7);
+      const bob = (live ? 9 : 4) * hit + st.energy * 6;
+      st.jump = Math.max(0, st.jump - dt * 3);
+      const jumpY = -Math.sin(st.jump * Math.PI) * 40;
+      const tilt = c * (live ? 6 : 3) * amp;
+      if (!V.reducedMotion) {
+        parts.all.setAttribute("transform", `translate(0 ${f1(bob * 0.5 + jumpY)}) rotate(${f1(tilt * 0.25)} 200 440)`);
+        parts.head.setAttribute("transform", `translate(${f1(st.look[0] * 6)} ${f1(bob + st.look[1] * 4)}) rotate(${f1(tilt)} 200 250)`);
+        const tw = Math.sin(now / 420) * 9 + (live ? Math.sin(Math.PI * beat.beat) * 6 : 0);
+        parts.tail.setAttribute("transform", `rotate(${f1(tw)} 262 420)`);
+        if (parts.toy) parts.toy.setAttribute("transform", `translate(326 ${f1(430 - hit * (live ? 6 : 0))})`);
+        if (parts.shadow) parts.shadow.setAttribute("transform", `translate(200 452) scale(${f1(1 - (bob * 0.004) + jumpY * 0.004)} 1) translate(-200 -452)`);
+        // ушки иногда дёргаются
+        st.earFlick = Math.max(0, st.earFlick - dt * 4);
+        if (Math.random() < dt * 0.25) st.earFlick = 1;
+        parts.ears.forEach((e, i) => {
+          const s = i ? 1 : -1;
+          const fl = i === 1 ? Math.sin(st.earFlick * Math.PI) * 10 : 0;
+          e.setAttribute("transform", `rotate(${f1(s * (fl + st.energy * 4))} ${200 + s * 70} 120)`);
+        });
+      }
+      for (const p of parts.pupils) p.setAttribute("transform", `translate(${f1(st.look[0] * 5)} ${f1(st.look[1] * 4)})`);
+    }
+
+    const off = V.onFrame(frame);
+    setMood(opts.mood || "chill");
+
+    return {
+      el: root,
+      setMood,
+      // поднять конкретную лапку на время (6 = левая, 7 = правая)
+      paw(which, ms = 220) {
+        st.override = { lift: which === 6 ? 1 : which === 7 ? -1 : 0, until: performance.now() + ms };
+      },
+      jump() { st.jump = 1; },
+      look(dx, dy) { st.look = [clamp(dx, -1, 1), clamp(dy, -1, 1)]; },
+      setAmp(a) { st.amp = a; },
+      // координаты лапки на экране (для эффектов)
+      pawPoint(which) {
+        const a = parts.arms[which === 6 ? 0 : 1];
+        const r = a.p.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      },
+      destroy() { off(); mount.innerHTML = ""; },
+    };
+  }
+
+  /* ---------- спрайты для canvas ----------
+     V.varya.sprite(opts) -> HTMLImageElement (кэшируется). Пока картинка грузится, img.complete = false. */
+  const cache = new Map();
+  function sprite(opts = {}) {
+    const key = JSON.stringify(opts);
+    if (cache.has(key)) return cache.get(key);
+    const img = new Image();
+    img.decoding = "sync";
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg(opts));
+    cache.set(key, img);
+    return img;
+  }
+  // готовые позы: грузим заранее, чтобы в играх не мигало
+  const presets = {
+    six: { lift: 1, mood: "smug" },
+    seven: { lift: -1, mood: "smug" },
+    idle: { lift: 0.3, mood: "chill" },
+    happy: { arms: "up", mood: "happy" },
+    wow: { arms: "up", mood: "wow" },
+    ouch: { arms: "down", mood: "ouch" },
+    headChill: { head: true, mood: "chill" },
+    headSmug: { head: true, mood: "smug" },
+    headHappy: { head: true, mood: "happy" },
+    headWow: { head: true, mood: "wow" },
+    headOuch: { head: true, mood: "ouch" },
+  };
+  for (const k in presets) sprite(presets[k]);
+
+  V.varya = {
+    svg, create, sprite,
+    // V.varya.img("six") - готовая поза
+    img: (name) => sprite(presets[name] || presets.idle),
+    presets,
+    // пропорции: полная Варя 400x470, голова 228x252
+    aspect: { full: 470 / 400, head: 252 / 228 },
+  };
+})();
+
+</script>
+<script data-src="js/games.js">
+/* Варя 67 - оболочка игр: реестр, экран игры, счёт и рекорды, пауза, экран «как играть» и «игра окончена». */
+(function () {
+  "use strict";
+  const { h } = V;
+  const list = [];
+  let current = null;
+
+  const ICON = {
+    back: '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    pause: '<svg viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.5" height="16" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="4.5" height="16" rx="1.5" fill="currentColor"/></svg>',
+    note: '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="16" r="3" fill="currentColor"/></svg>',
+    mute: '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" opacity=".4"/><circle cx="6.5" cy="18" r="3" fill="currentColor" opacity=".4"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+  };
+  V.icons = ICON;
+
+  function bestKey(id) { return "best:" + id; }
+
+  /* Регистрация игры. def:
+     { id, title, desc, howto (строка или массив строк), order, tag?, art() -> svg-строка для карточки,
+       lowerIsBetter?: true (для игр на время), scoreLabel?: "очки",
+       mount(root, g) -> { unmount?() } } */
+  function register(def) {
+    if (list.some((d) => d.id === def.id)) return;
+    list.push(def);
+    list.sort((a, b) => (a.order || 99) - (b.order || 99));
+    V.bus.emit("games:changed", list);
+  }
+
+  function getBest(def) { return V.store.get(bestKey(def.id), null); }
+
+  function open(id) {
+    const def = list.find((d) => d.id === id);
+    if (!def) return;
+    if (current) close();
+    V.audio.unlock();
+
+    const scoreEl = h("div", { class: "score", text: "0", "aria-live": "polite" });
+    const bestEl = h("div", { class: "bestv" });
+    const musicBtn = h("button", { class: "btn small icon", title: "Музыка вкл/выкл", "aria-label": "Музыка вкл/выкл" });
+    const backBtn = h("button", { class: "btn small", html: ICON.back + "<span>назад</span>", onclick: () => close() });
+    const bar = h("div", { class: "game-bar" }, backBtn, h("div", { class: "gtitle", text: def.title }), bestEl, musicBtn, scoreEl);
+    const body = h("div", { class: "game-body" });
+    const screen = h("div", { class: "game-screen", role: "dialog", "aria-label": def.title }, bar, body);
+    document.body.appendChild(screen);
+    document.body.style.overflow = "hidden";
+
+    function syncMusic() {
+      const has = !!V.audio.track;
+      musicBtn.style.display = has ? "" : "none";
+      musicBtn.innerHTML = V.audio.playing ? ICON.note : ICON.mute;
+    }
+    musicBtn.onclick = () => { V.audio.toggle(); syncMusic(); };
+    syncMusic();
+    const offT = V.bus.on("transport", syncMusic);
+    const offTr = V.bus.on("track", syncMusic);
+
+    function showBest() {
+      const b = getBest(def);
+      bestEl.innerHTML = b == null ? "" : `рекорд<b>${V.util.fmtNum(b)}</b>`;
+    }
+    showBest();
+
+    const S = (current = { def, screen, body, inst: null, cleanups: [], paused: false, overlay: null, offT, offTr, run: 0 });
+
+    function overlay(content) {
+      if (S.overlay) S.overlay.remove();
+      const ov = h("div", { class: "overlay" }, h("div", { class: "panel sticker" }, content));
+      body.appendChild(ov);
+      S.overlay = ov;
+      const first = ov.querySelector(".btn");
+      if (first) setTimeout(() => first.focus({ preventScroll: true }), 30);
+      return ov;
+    }
+    function closeOverlay() { if (S.overlay) { S.overlay.remove(); S.overlay = null; } }
+
+    function teardown() {
+      for (const fn of S.cleanups.splice(0)) { try { fn(); } catch (e) { console.error(e); } }
+      if (S.inst && S.inst.unmount) { try { S.inst.unmount(); } catch (e) { console.error(e); } }
+      S.inst = null;
+      body.querySelectorAll(".game-root").forEach((n) => n.remove());
+    }
+
+    function start() {
+      closeOverlay();
+      teardown();
+      S.paused = false;
+      S.over = false;
+      const run = ++S.run;
+      let score = 0;
+      scoreEl.textContent = "0";
+      const root = h("div", { class: "game-root app-" + def.id });
+      body.prepend(root);
+
+      const g = {
+        id: def.id, root,
+        get alive() { return run === S.run && current === S; },
+        score(n) { score = n; scoreEl.textContent = V.util.fmtNum(n); return n; },
+        add(n = 1) { return g.score(score + n); },
+        getScore: () => score,
+        best: () => getBest(def),
+        paused: () => S.paused || S.over,
+        sfx: (n) => V.audio.sfx(n),
+        beat: () => V.audio.beat(),
+        // кадры приходят только когда игра не на паузе и не окончена
+        onFrame(fn) {
+          const off = V.onFrame((f) => { if (g.alive && !S.paused && !S.over) fn(f.dt, f); });
+          S.cleanups.push(off);
+          return off;
+        },
+        onBeat(fn) {
+          const off = V.onBeat((b) => { if (g.alive && !S.paused && !S.over) fn(b); });
+          S.cleanups.push(off);
+          return off;
+        },
+        onKey(fn) {
+          const k = (e) => {
+            if (!g.alive || S.paused || S.over || S.overlay) return;
+            if (e.key === "Escape") return;
+            if (fn(e) === true) e.preventDefault();
+          };
+          window.addEventListener("keydown", k);
+          const off = () => window.removeEventListener("keydown", k);
+          S.cleanups.push(off);
+          return off;
+        },
+        cleanup(fn) { S.cleanups.push(fn); },
+        store: {
+          get: (k, d) => V.store.get("g:" + def.id + ":" + k, d),
+          set: (k, v) => V.store.set("g:" + def.id + ":" + k, v),
+        },
+        // всплывающая надпись в координатах root (x, y от левого верхнего угла игры)
+        pop(x, y, text, opts) {
+          const r = root.getBoundingClientRect();
+          V.fx.pop(r.left + x, r.top + y, text, opts);
+        },
+        confetti(n, x, y) {
+          const r = root.getBoundingClientRect();
+          V.fx.confetti(n, { x: r.left + (x == null ? r.width / 2 : x), y: r.top + (y == null ? r.height / 3 : y) });
+        },
+        shake() { V.fx.shake(root); },
+        // canvas на всю игру с учётом devicePixelRatio. onResize(fn(w, h)) вызывается сразу и при изменении размера
+        canvas() {
+          const cv = h("canvas", { style: { position: "absolute", inset: "0", width: "100%", height: "100%", display: "block", touchAction: "none" } });
+          root.appendChild(cv);
+          const ctx = cv.getContext("2d");
+          const api = { canvas: cv, ctx, w: 0, h: 0, dpr: 1, _fns: [] };
+          const fit = () => {
+            const r = root.getBoundingClientRect();
+            const dpr = Math.min(2, window.devicePixelRatio || 1);
+            api.w = Math.max(1, Math.round(r.width));
+            api.h = Math.max(1, Math.round(r.height));
+            api.dpr = dpr;
+            cv.width = Math.round(api.w * dpr);
+            cv.height = Math.round(api.h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            api._fns.forEach((fn) => fn(api.w, api.h));
+          };
+          api.onResize = (fn) => { api._fns.push(fn); if (api.w) fn(api.w, api.h); };
+          const ro = new ResizeObserver(fit);
+          ro.observe(root);
+          S.cleanups.push(() => ro.disconnect());
+          fit();
+          return api;
+        },
+        // игра окончена: { title?, text?, win? }
+        over(opts = {}) {
+          if (!g.alive || S.over) return;
+          S.over = true;
+          const prev = getBest(def);
+          const better = prev == null || (def.lowerIsBetter ? score < prev : score > prev);
+          const isRecord = better && (score > 0 || def.lowerIsBetter);
+          if (isRecord) { V.store.set(bestKey(def.id), score); showBest(); V.bus.emit("games:best", { id: def.id, score }); }
+          V.audio.sfx(opts.win ? "win" : isRecord ? "win" : "lose");
+          if (opts.win || isRecord) V.fx.confetti(70);
+          const vimg = V.varya.img(opts.win || isRecord ? "happy" : "ouch").cloneNode();
+          vimg.className = "mini-varya";
+          vimg.alt = "";
+          setTimeout(() => {
+            if (!g.alive) return;
+            overlay([
+              vimg,
+              h("h3", { class: "meme", text: opts.title || (opts.win ? "ПОБЕДА!" : "ВСЁ!") }),
+              h("div", { class: "result", text: (def.formatScore ? def.formatScore(score) : V.util.fmtNum(score)) }),
+              isRecord ? h("div", { class: "new-best", text: "новый рекорд!" }) : (prev != null ? h("p", { text: "рекорд: " + (def.formatScore ? def.formatScore(prev) : V.util.fmtNum(prev)) }) : null),
+              opts.text ? h("p", { text: opts.text }) : null,
+              h("div", { class: "btns" },
+                h("button", { class: "btn six", text: "ещё раз", onclick: start }),
+                h("button", { class: "btn", text: "к играм", onclick: () => close() })),
+            ]);
+          }, opts.delay == null ? 450 : opts.delay);
+        },
+      };
+
+      try {
+        S.inst = def.mount(root, g) || null;
+      } catch (e) {
+        console.error("[game " + def.id + "]", e);
+        overlay([h("h3", { class: "meme", text: "ОЙ" }), h("p", { text: "Игра споткнулась. Варя уже разбирается." })]);
+      }
+    }
+    S.start = start;
+
+    // экран «как играть»
+    const howto = [].concat(def.howto || []);
+    overlay([
+      V.varya.img("six").cloneNode(),
+      h("h3", { class: "meme", text: def.title }),
+      ...howto.map((t) => h("p", { text: t })),
+      h("div", { class: "btns" }, h("button", { class: "btn six", text: "погнали!", onclick: start })),
+    ]).querySelector("img").className = "mini-varya";
+    // для проверок: ?game=<id>&start - сразу в игру без экрана «как играть»
+    if (V.params.has("start")) start();
+
+    // пауза
+    S.pause = function () {
+      if (S.paused || S.over || S.overlay || !S.inst) return;
+      S.paused = true;
+      if (S.inst && S.inst.pause) S.inst.pause();
+      overlay([
+        h("h3", { class: "meme", text: "ПАУЗА" }),
+        h("p", { text: "Варя ждёт. Лапки наготове." }),
+        h("div", { class: "btns" },
+          h("button", { class: "btn six", text: "дальше", onclick: S.resume }),
+          h("button", { class: "btn", text: "заново", onclick: start }),
+          h("button", { class: "btn", text: "к играм", onclick: () => close() })),
+      ]);
+    };
+    S.resume = function () {
+      if (!S.paused) return;
+      closeOverlay();
+      S.paused = false;
+      if (S.inst && S.inst.resume) S.inst.resume();
+    };
+  }
+
+  function close() {
+    const S = current;
+    if (!S) return;
+    current = null;
+    S.run++;
+    for (const fn of S.cleanups.splice(0)) { try { fn(); } catch (e) { console.error(e); } }
+    if (S.inst && S.inst.unmount) { try { S.inst.unmount(); } catch (e) { console.error(e); } }
+    S.offT(); S.offTr();
+    S.screen.remove();
+    document.body.style.overflow = "";
+    V.bus.emit("games:closed", { id: S.def.id });
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (!current) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      if (current.paused) current.resume();
+      else if (current.overlay) close();
+      else current.pause();
+    } else if ((e.key === "p" || e.key === "з") && !current.overlay) {
+      current.pause();
+    } else if ((e.key === "Enter" || e.key === " ") && current.overlay && document.activeElement === document.body) {
+      const b = current.overlay.querySelector(".btn");
+      if (b) { e.preventDefault(); b.click(); }
+    }
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && current) current.pause(); });
+
+  V.games = {
+    register, open, close, list: () => list.slice(), best: getBest,
+    current: () => (current ? current.def.id : null),
+  };
+})();
+
+</script>
+<script data-src="js/stage.js">
+/* Варя 67 - главная страница: Варя на сцене, плеер mp3, сетка игр, пасхалки. */
+(function () {
+  "use strict";
+  const { h } = V;
+  const A = V.audio;
+  const U = V.util;
+  const I = V.icons;
+
+  const PHRASES_IDLE = [
+    "кинь мне трек с 67, и я затанцую",
+    "6... 7...",
+    "это не 6 и не 8. это 67",
+    "мрр. 67.",
+    "без музыки я на 67 BPM, конечно",
+    "жми 6 и 7 на клавиатуре",
+    "doot doot",
+  ];
+  const PHRASES_LIVE = ["SIX SEVEN!", "67 67 67", "doot doot (6 7)", "мяу-67", "лапки сами качают", "ещё громче!", "6... 7!"];
+  const PHRASES_PET = ["мяу!", "мрр 67", "ну ладно, ещё разок", "лапки устали? нет", "6!", "7!", "^^"];
+
+  function render() {
+    const app = document.getElementById("app");
+    app.innerHTML = "";
+
+    /* ---------- шапка ---------- */
+    const countEl = h("b", { text: U.fmtNum(V.count67.get()) });
+    const top = h("header", { class: "top" },
+      h("h1", { class: "logo meme" }, "Варя", h("span", { class: "n6", text: "6" }), h("span", { class: "n7", text: "7" })),
+      h("div", { class: "counter sticker", title: "Сколько раз Варя сделала 6-7" }, countEl, "раз Варя сделала 67"));
+    V.bus.on("count67", (v) => { countEl.textContent = U.fmtNum(v); });
+
+    /* ---------- сцена ---------- */
+    const varyaMount = h("div", { class: "varya-wrap", tabindex: "0", role: "button", "aria-label": "Погладить Варю" });
+    const bubble = h("div", { class: "bubble sticker", text: PHRASES_IDLE[0] });
+    const big6 = h("div", { class: "big67 l meme", text: "6", style: { "--r": "-10deg" } });
+    const big7 = h("div", { class: "big67 r meme", text: "7", style: { "--r": "9deg" } });
+    const stage = h("section", { class: "stage" }, big6, big7, varyaMount, bubble);
+
+    /* ---------- плеер ---------- */
+    const fileIn = h("input", { type: "file", accept: "audio/*,.mp3,.m4a,.ogg,.wav,.flac,.opus", class: "sr-only", "aria-label": "Выбрать mp3" });
+    const playerBox = h("div", { class: "player sticker" });
+    const side = h("aside", { class: "side" }, playerBox, fileIn);
+    const hero = h("main", { class: "hero" }, stage, side);
+
+    /* ---------- игры ---------- */
+    const grid = h("div", { class: "grid" });
+    const games = h("section", { class: "games", id: "games" },
+      h("div", { class: "games-head" }, h("h2", { class: "meme", text: "Игры" }), h("p", { text: "музыка играет и тут, Варя в каждой" })),
+      grid);
+    const foot = h("footer", { class: "foot" },
+      "пасхалка: на главной жми ", h("kbd", { text: "6" }), " и ", h("kbd", { text: "7" }), ". пробел - пауза. сделано с любовью к Варе 🐾");
+
+    app.append(h("div", { class: "rays" }), h("div", { class: "dots" }), top, hero, games, foot);
+
+    const varya = V.varya.create(varyaMount);
+    V.stageVarya = varya;
+
+    /* ---------- реплики ---------- */
+    let bubbleTimer = 0, bubbleHold = 0;
+    function say(text, ms = 2200) {
+      bubble.textContent = text;
+      bubble.classList.remove("hide");
+      bubbleHold = performance.now() + ms;
+    }
+    function bubbleTick() {
+      if (performance.now() < bubbleHold) return;
+      const live = A.playing;
+      if (Math.random() < 0.35) { bubble.classList.add("hide"); return; }
+      say(U.pick(live ? PHRASES_LIVE : PHRASES_IDLE), 2600);
+    }
+    bubbleTimer = setInterval(bubbleTick, 3600);
+
+    /* ---------- бит: большие 6 и 7, счётчик ---------- */
+    V.onBeat((b) => {
+      if (!b.live || V.games.current()) return;
+      const el = b.side === 6 ? big6 : big7;
+      el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
+      V.count67.add(1);
+    });
+    V.onFrame(({ beat }) => {
+      document.documentElement.style.setProperty("--pulse", beat.live ? Math.exp(-beat.phase * 5).toFixed(3) : "0");
+    });
+
+    /* ---------- клик по Варе ---------- */
+    let side67 = 6;
+    function doPaw(which, x, y) {
+      varya.paw(which, 260);
+      const p = varya.pawPoint(which);
+      V.fx.pop(x == null ? p.x : x, (y == null ? p.y : y) - 40, String(which), { color: which === 6 ? "var(--six)" : "var(--seven)", size: 84 });
+      A.sfx(which === 6 ? "six" : "seven");
+    }
+    varyaMount.addEventListener("click", (e) => {
+      doPaw(side67);
+      if (side67 === 7) { V.count67.add(1); varya.setMood("happy", 900); say(U.pick(PHRASES_PET), 1400); }
+      side67 = side67 === 6 ? 7 : 6;
+      if (Math.random() < 0.18) A.sfx("meow");
+    });
+    varyaMount.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); varyaMount.click(); }
+    });
+    // Варя смотрит на курсор
+    window.addEventListener("pointermove", (e) => {
+      const r = varyaMount.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height * 0.35;
+      varya.look((e.clientX - cx) / (innerWidth * 0.5), (e.clientY - cy) / (innerHeight * 0.5));
+    }, { passive: true });
+
+    /* ---------- клавиатура: 6, 7, пробел ---------- */
+    let last6 = 0;
+    window.addEventListener("keydown", (e) => {
+      if (V.games.current() || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" && e.target.type !== "range") return;
+      if (e.key === "6") { doPaw(6); last6 = performance.now(); }
+      else if (e.key === "7") {
+        doPaw(7);
+        if (performance.now() - last6 < 900) {
+          V.count67.add(1);
+          V.fx.pop(innerWidth / 2, innerHeight * 0.3, "SIX SEVEN!", { color: "#fff", size: Math.min(120, innerWidth / 7), rot: -4 });
+          V.fx.confetti(40);
+          varya.jump();
+          varya.setMood("happy", 900);
+          last6 = 0;
+        }
+      } else if (e.key === " " && A.track && (tag === "BODY" || tag === "BUTTON" || tag === "INPUT")) {
+        e.preventDefault();
+        A.toggle();
+      }
+    });
+
+    /* ---------- плеер ---------- */
+    let rafSeek = 0;
+    function renderPlayer(state) {
+      playerBox.innerHTML = "";
+      cancelAnimationFrame(rafSeek);
+      if (state === "loading") {
+        playerBox.append(h("h2", { class: "meme", text: "Музыка" }),
+          h("div", { class: "loading" }, h("span", { class: "spin6", text: "67" }), h("span", { text: "Варя слушает трек и ищет бит..." })));
+        return;
+      }
+      if (!A.track) {
+        const drop = h("div", { class: "drop" },
+          h("p", { html: "<b>Кинь сюда mp3 с 67</b><br>и Варя затанцует ровно в бит" }),
+          h("button", { class: "btn six", text: "выбрать файл", onclick: () => fileIn.click() }),
+          h("p", { class: "hint", text: "или перетащи файл на страницу. Трек запомнится, второй раз грузить не надо" }));
+        playerBox.append(h("h2", { class: "meme", text: "Музыка" }), drop);
+        return;
+      }
+      const t = A.track;
+      const playBtn = h("button", { class: "btn play-btn", "aria-label": "Играть/пауза", onclick: () => A.toggle() });
+      const seek = h("input", { type: "range", min: "0", max: String(t.duration), step: "0.01", value: "0", "aria-label": "Перемотка" });
+      const cur = h("span", { text: "0:00" }), dur = h("span", { text: U.fmtTime(t.duration) });
+      let dragging = false;
+      seek.addEventListener("input", () => { dragging = true; cur.textContent = U.fmtTime(+seek.value); seek.style.setProperty("--p", (seek.value / t.duration * 100) + "%"); });
+      seek.addEventListener("change", () => { dragging = false; A.seek(+seek.value); });
+
+      const bpmEl = h("div", { class: "bpm" });
+      const showBpm = () => { bpmEl.innerHTML = `${Math.round(t.bpm)}<small>BPM</small>`; };
+      showBpm();
+      // тап-темп: 4+ нажатия в ритм
+      let taps = [];
+      const tapBtn = h("button", { class: "btn small", text: "тап", title: "Стучи в ритм 4+ раза, чтобы задать темп вручную", onclick: () => {
+        const now = A.playing ? A.heardTime() : performance.now() / 1000;
+        if (taps.length && now - taps[taps.length - 1] > 2) taps = [];
+        taps.push(now);
+        if (taps.length >= 4) {
+          const ints = taps.slice(1).map((v, i) => v - taps[i]).slice(-8);
+          const avg = ints.reduce((a, b) => a + b, 0) / ints.length;
+          A.setTempo(60 / avg, A.playing ? now % avg : t.offset);
+          V.toast("Темп по тапам: " + Math.round(60 / avg) + " BPM");
+        } else V.toast("ещё " + (4 - taps.length) + "...", 700);
+      } });
+      const bpmRow = h("div", { class: "bpm-row" }, bpmEl,
+        h("button", { class: "btn small", text: "×2", title: "Удвоить темп", onclick: () => A.setTempo(t.bpm * 2) }),
+        h("button", { class: "btn small", text: "÷2", title: "Половина темпа", onclick: () => A.setTempo(t.bpm / 2) }),
+        tapBtn,
+        h("button", { class: "btn small", text: "авто", title: "Вернуть автоопределение", onclick: () => { A.resetTempo(); V.toast("Темп снова на автомате"); } }));
+
+      const vol = h("input", { type: "range", min: "0", max: "1", step: "0.01", value: String(A.volume()), "aria-label": "Громкость" });
+      vol.style.setProperty("--p", A.volume() * 100 + "%");
+      vol.addEventListener("input", () => { A.setVolume(+vol.value); vol.style.setProperty("--p", vol.value * 100 + "%"); });
+      const sfxBtn = h("button", { class: "btn small", onclick: () => { A.setSfx(!A.sfxOn()); syncSfx(); } });
+      const syncSfx = () => { sfxBtn.textContent = A.sfxOn() ? "звуки: да" : "звуки: нет"; };
+      syncSfx();
+
+      playerBox.append(
+        h("h2", { class: "meme", text: "Музыка" }),
+        h("div", null, h("div", { class: "track-name", text: t.name, title: t.name }), h("div", { class: "track-sub", text: "Варя качает лапками на каждую долю" })),
+        h("div", { class: "transport" }, playBtn, h("div", { class: "seek" }, seek, h("div", { class: "times" }, cur, dur))),
+        bpmRow,
+        h("div", { class: "vol-row" }, h("span", { text: "громкость" }), vol),
+        h("div", { class: "row-links" },
+          h("button", { class: "btn small", text: "другой трек", onclick: () => fileIn.click() }),
+          sfxBtn));
+
+      const syncPlay = () => { playBtn.innerHTML = A.playing ? I.pause : I.play; };
+      syncPlay();
+      playerBox._syncPlay = syncPlay;
+      playerBox._showBpm = showBpm;
+      const loop = () => {
+        if (!dragging) {
+          const tt = U.clamp(A.time(), 0, t.duration);
+          seek.value = String(tt);
+          seek.style.setProperty("--p", (tt / t.duration * 100) + "%");
+          cur.textContent = U.fmtTime(tt);
+        }
+        rafSeek = requestAnimationFrame(loop);
+      };
+      loop();
+    }
+
+    V.bus.on("transport", () => {
+      playerBox._syncPlay && playerBox._syncPlay();
+      varya.setMood(A.playing ? "smug" : "chill");
+      if (A.playing) say(U.pick(PHRASES_LIVE), 1800);
+    });
+    V.bus.on("tempo", () => playerBox._showBpm && playerBox._showBpm());
+    V.bus.on("track:loading", () => renderPlayer("loading"));
+    V.bus.on("track", () => renderPlayer());
+
+    async function takeFile(file) {
+      try {
+        A.unlock();
+        await A.loadFile(file);
+        V.toast("Нашла бит: " + Math.round(A.track.bpm) + " BPM. Погнали!");
+        A.play(0);
+        V.fx.confetti(60);
+      } catch (err) {
+        console.warn(err);
+        renderPlayer();
+        V.toast(err && err.message && /музык|mp3/.test(err.message) ? err.message : "Не получилось прочитать файл. Попробуй другой mp3.");
+      }
+    }
+    fileIn.addEventListener("change", () => { if (fileIn.files[0]) takeFile(fileIn.files[0]); fileIn.value = ""; });
+
+    // перетаскивание файла на страницу
+    let dragDepth = 0;
+    window.addEventListener("dragenter", (e) => { if (e.dataTransfer && [...e.dataTransfer.types].includes("Files")) { dragDepth++; document.body.classList.add("dragging"); } });
+    window.addEventListener("dragleave", () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) document.body.classList.remove("dragging"); });
+    window.addEventListener("dragover", (e) => e.preventDefault());
+    window.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dragDepth = 0;
+      document.body.classList.remove("dragging");
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) takeFile(f);
+    });
+
+    renderPlayer(V.store.get("hasTrack", false) ? "loading" : undefined);
+    A.restore().then((t) => { if (!t) renderPlayer(); });
+
+    /* ---------- карточки игр ---------- */
+    function renderGrid() {
+      grid.innerHTML = "";
+      for (const d of V.games.list()) {
+        const b = V.games.best(d.id);
+        const card = h("button", { class: "card sticker", "aria-label": d.title, onclick: () => V.games.open(d.id) },
+          d.tag ? h("span", { class: "tag", text: d.tag }) : null,
+          h("div", { class: "art", html: d.art ? d.art() : "", style: { background: d.color || "var(--sky)" } }),
+          h("div", { class: "info" },
+            h("div", { class: "title", text: d.title }),
+            h("div", { class: "desc", text: d.desc || "" }),
+            b != null ? h("div", { class: "best" }, "рекорд ", h("span", { text: d.formatScore ? d.formatScore(b) : U.fmtNum(b) })) : null));
+        grid.appendChild(card);
+      }
+    }
+    renderGrid();
+    V.bus.on("games:changed", renderGrid);
+    V.bus.on("games:closed", renderGrid);
+
+    if (V.params.get("game")) V.games.open(V.params.get("game"));
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
+  else render();
+})();
+
+</script>
+<script data-src="games/rhythm.js">
+/* Ритм 67: ноты «6» и «7» падают под бит твоего трека, жми в такт - Варя качает лапками. */
+(function () {
+  "use strict";
+  const { h } = V;
+  const A = V.audio;
+  const U = V.util;
+
+  const DIFFS = {
+    easy: { name: "легко", scroll: 1.7, sub: 1 },
+    norm: { name: "норм", scroll: 1.35, sub: 2 },
+    hard: { name: "жёстко", scroll: 1.05, sub: 2 },
+  };
+  const WIN = { perfect: 0.05, good: 0.1, ok: 0.15 };
+  const KEYS6 = ["6", "a", "ф", "arrowleft", "f", "а"];
+  const KEYS7 = ["7", "d", "в", "arrowright", "j", "о"];
+
+  // раскладка нот по треку: сетка долей/восьмых + сила удара в этой точке
+  function buildChart(track, diff) {
+    const { env, hop, bpm, offset, duration } = track;
+    const bl = 60 / bpm;
+    const sub = DIFFS[diff].sub;
+    const step = bl / sub;
+    const strength = (t) => {
+      const c = Math.round(t / hop);
+      let m = 0;
+      for (let i = c - 3; i <= c + 3; i++) if (env[i] > m) m = env[i];
+      return m;
+    };
+    const pts = [];
+    for (let k = Math.ceil((1.2 - offset) / step); offset + k * step < duration - 0.8; k++) {
+      const t = offset + k * step;
+      pts.push({ t, s: strength(t), on: k % sub === 0, beat: Math.floor(k / sub) });
+    }
+    if (!pts.length) return [];
+    const sorted = pts.map((p) => p.s).sort((a, b) => a - b);
+    const pct = (q) => sorted[Math.floor(q * (sorted.length - 1))] || 0;
+    const rule = {
+      easy: (p) => p.on && p.s >= pct(0.3),
+      norm: (p) => (p.on && p.s >= pct(0.15)) || (!p.on && p.s >= pct(0.78)),
+      hard: (p) => (p.on && p.s >= pct(0.08)) || (!p.on && p.s >= pct(0.45)),
+    }[diff];
+    let notes = [];
+    let prevLane = 7;
+    for (const p of pts) {
+      if (!rule(p)) continue;
+      // на сильную долю - та лапка, которую Варя поднимает в танце (чётная доля = 6)
+      const lane = p.on ? ((p.beat & 1) ? 7 : 6) : (prevLane === 6 ? 7 : 6);
+      notes.push({ t: p.t, lane, hit: null });
+      prevLane = lane;
+      if (diff === "hard" && p.on && p.beat % 4 === 0 && p.s >= pct(0.93)) {
+        notes.push({ t: p.t, lane: lane === 6 ? 7 : 6, hit: null, dbl: true });
+      }
+    }
+    // тихий трек или что-то странное - просто каждая доля
+    if (notes.length < 8) {
+      notes = pts.filter((p) => p.on).map((p) => ({ t: p.t, lane: (p.beat & 1) ? 7 : 6, hit: null }));
+    }
+    return notes;
+  }
+
+  function grade(acc) {
+    if (acc >= 0.95) return "S";
+    if (acc >= 0.88) return "A";
+    if (acc >= 0.75) return "B";
+    if (acc >= 0.6) return "C";
+    return "D";
+  }
+
+  V.games.register({
+    id: "rhythm",
+    title: "Ритм 67",
+    order: 1,
+    tag: "под твой трек",
+    color: "#ffd60a",
+    desc: "Ноты 6 и 7 падают ровно в бит твоего трека. Жми в такт, Варя повторяет.",
+    howto: [
+      "Жми 6 (или A, ←) и 7 (или D, →), когда нота долетает до кружка. На телефоне - тапай по левой и правой половине.",
+      "Ноты строятся по твоему mp3, так что каждый трек - свой уровень.",
+    ],
+    art: () =>
+      `<svg viewBox="0 0 200 130"><rect x="30" y="-10" width="56" height="150" rx="10" fill="#fff" opacity=".35"/><rect x="114" y="-10" width="56" height="150" rx="10" fill="#fff" opacity=".35"/>` +
+      `<circle cx="58" cy="104" r="22" fill="none" stroke="#17121f" stroke-width="4" stroke-dasharray="6 5"/><circle cx="142" cy="104" r="22" fill="none" stroke="#17121f" stroke-width="4" stroke-dasharray="6 5"/>` +
+      `<circle cx="58" cy="40" r="20" fill="#ffd60a" stroke="#17121f" stroke-width="4"/><text x="58" y="51" font-family="Impact,Arial Black" font-size="30" text-anchor="middle" fill="#17121f">6</text>` +
+      `<circle cx="142" cy="78" r="20" fill="#ff4fa3" stroke="#17121f" stroke-width="4"/><text x="142" y="89" font-family="Impact,Arial Black" font-size="30" text-anchor="middle" fill="#fff" stroke="#17121f" stroke-width="1">7</text></svg>`,
+
+    mount(root, g) {
+      let diff = g.store.get("diff", "norm");
+      let calib = g.store.get("calib", 0);
+      let state = "setup";
+      let notes = [], idx0 = 0, combo = 0, maxCombo = 0, life = 1, judged = 0, accSum = 0;
+      let counts = { perfect: 0, good: 0, ok: 0, miss: 0 };
+      let flashes = []; // кольца попаданий
+      let varya = null, varyaBox = null, cv = null, setupEl = null;
+      let ended = false;
+      const fileIn = h("input", { type: "file", accept: "audio/*,.mp3,.m4a,.ogg,.wav", class: "sr-only" });
+      root.appendChild(fileIn);
+
+      /* ---------- экран выбора ---------- */
+      function setup() {
+        state = "setup";
+        if (setupEl) setupEl.remove();
+        const t = A.track;
+        if (!t) {
+          setupEl = h("div", { class: "overlay" }, h("div", { class: "panel sticker" },
+            h("h3", { class: "meme", text: "НУЖЕН ТРЕК" }),
+            h("p", { text: "Ритм-игра строит ноты по твоему mp3. Кинь трек с 67, и погнали." }),
+            h("div", { class: "btns" }, h("button", { class: "btn six", text: "выбрать mp3", onclick: () => fileIn.click() }))));
+          root.appendChild(setupEl);
+          return;
+        }
+        const diffBtns = Object.keys(DIFFS).map((k) =>
+          h("button", { class: "btn small" + (k === diff ? " six" : ""), text: DIFFS[k].name, onclick: () => { diff = k; g.store.set("diff", k); setup(); } }));
+        const cal = h("input", { type: "range", min: "-200", max: "200", step: "5", value: String(calib), "aria-label": "Сдвиг нот" });
+        const calLbl = h("span", { text: (calib > 0 ? "+" : "") + calib + " мс" });
+        const setP = () => cal.style.setProperty("--p", ((+cal.value + 200) / 4) + "%");
+        setP();
+        cal.addEventListener("input", () => { calib = +cal.value; g.store.set("calib", calib); calLbl.textContent = (calib > 0 ? "+" : "") + calib + " мс"; setP(); });
+        setupEl = h("div", { class: "overlay" }, h("div", { class: "panel sticker" },
+          h("h3", { class: "meme", text: "РИТМ 67" }),
+          h("p", null, h("b", { text: t.name }), h("br"), Math.round(t.bpm) + " BPM"),
+          h("div", { class: "btns" }, diffBtns),
+          h("p", { style: { fontSize: "13px", color: "var(--muted)" }, text: "Если ноты приходят раньше музыки - двигай вправо, если позже - влево:" }),
+          h("div", { class: "vol-row", style: { width: "100%" } }, cal, calLbl),
+          h("div", { class: "btns" }, h("button", { class: "btn six", text: "старт!", onclick: begin }))));
+        root.appendChild(setupEl);
+        setTimeout(() => { const b = setupEl && setupEl.querySelector(".btn.six:last-child"); b && b.focus({ preventScroll: true }); }, 30);
+      }
+
+      fileIn.addEventListener("change", async () => {
+        const f = fileIn.files[0];
+        fileIn.value = "";
+        if (!f) return;
+        try { await A.loadFile(f); A.stop(); } catch (e) { V.toast(e.message || "Не получилось прочитать файл"); }
+        if (g.alive) setup();
+      });
+
+      /* ---------- игра ---------- */
+      function begin() {
+        if (setupEl) { setupEl.remove(); setupEl = null; }
+        notes = buildChart(A.track, diff);
+        idx0 = 0; combo = 0; maxCombo = 0; life = 1; judged = 0; accSum = 0; ended = false;
+        counts = { perfect: 0, good: 0, ok: 0, miss: 0 };
+        g.score(0);
+        state = "play";
+        A._noLoop = true;
+        A.play(0, 1.6);
+      }
+
+      varyaBox = h("div", { style: { position: "absolute", left: "50%", bottom: "4%", transform: "translateX(-50%)", pointerEvents: "none" } });
+      root.appendChild(varyaBox);
+      varya = V.varya.create(varyaBox, { mood: "smug" });
+      cv = g.canvas();
+      const ctx = cv.ctx;
+      cv.onResize((w, hh) => {
+        const vw = Math.min(w * 0.36, hh * 0.52 / V.varya.aspect.full);
+        varyaBox.style.width = vw + "px";
+      });
+
+      const songTime = () => A.heardTime() + calib / 1000;
+      const laneX = (lane) => (lane === 6 ? cv.w * 0.2 : cv.w * 0.8);
+      const hitY = () => cv.h * 0.8;
+
+      function judge(note, dt) {
+        const a = Math.abs(dt);
+        let kind = "miss", pts = 0, acc = 0;
+        if (a <= WIN.perfect) { kind = "perfect"; pts = 300; acc = 1; }
+        else if (a <= WIN.good) { kind = "good"; pts = 150; acc = 0.66; }
+        else if (a <= WIN.ok) { kind = "ok"; pts = 50; acc = 0.33; }
+        note.hit = kind;
+        counts[kind]++;
+        judged++;
+        accSum += acc;
+        const x = laneX(note.lane), y = hitY();
+        if (kind === "miss") {
+          combo = 0;
+          life = Math.max(0, life - 0.07);
+          g.pop(x, y - 60, "мимо", { color: "#fff", size: 34 });
+        } else {
+          combo++;
+          maxCombo = Math.max(maxCombo, combo);
+          life = Math.min(1, life + 0.02);
+          const mult = 1 + Math.min(3, Math.floor(combo / 10) * 0.5);
+          g.add(Math.round(pts * mult));
+          flashes.push({ x, y, t: 0, lane: note.lane, kind });
+          const label = { perfect: "ИДЕАЛЬНО", good: "ХОРОШО", ok: "ОК" }[kind];
+          g.pop(x, y - 70, label, { color: kind === "perfect" ? "var(--mint)" : "#fff", size: kind === "perfect" ? 40 : 32 });
+          if (combo === 67 || (combo > 67 && combo % 67 === 0)) {
+            g.pop(cv.w / 2, cv.h * 0.3, combo + " КОМБО!", { color: "var(--six)", size: 72, rot: -5 });
+            g.confetti(70);
+            varya.jump();
+            V.count67.add(1);
+          }
+        }
+        if (life <= 0 && !ended) finish(true);
+      }
+
+      function press(lane) {
+        if (state !== "play") return;
+        varya.paw(lane, 200);
+        const now = songTime();
+        let best = null, bd = 1;
+        for (let i = idx0; i < notes.length; i++) {
+          const n = notes[i];
+          if (n.t - now > WIN.ok) break;
+          if (n.hit || n.lane !== lane) continue;
+          const d = Math.abs(n.t - now);
+          if (d <= WIN.ok && d < bd) { best = n; bd = d; }
+        }
+        if (best) { judge(best, best.t - now); g.sfx(lane === 6 ? "six" : "seven"); }
+      }
+
+      g.onKey((e) => {
+        if (e.repeat) return;
+        const k = e.key.toLowerCase();
+        if (KEYS6.includes(k)) { press(6); return true; }
+        if (KEYS7.includes(k)) { press(7); return true; }
+      });
+      const onDown = (e) => {
+        if (g.paused()) return;
+        const r = cv.canvas.getBoundingClientRect();
+        press(e.clientX - r.left < r.width / 2 ? 6 : 7);
+      };
+      cv.canvas.addEventListener("pointerdown", onDown);
+
+      function finish(failed) {
+        if (ended) return;
+        ended = true;
+        state = "done";
+        A.stop();
+        const acc = judged ? accSum / judged : 0;
+        const gr = grade(acc);
+        g.over({
+          title: failed ? "ВАРЯ УСТАЛА" : gr === "S" ? "SIX SEVEN!" : "ТРЕК ВСЁ",
+          win: !failed && (gr === "S" || gr === "A"),
+          text: `оценка ${gr} · точность ${Math.round(acc * 100)}% · макс. комбо ${maxCombo} · идеально ${counts.perfect}, мимо ${counts.miss}`,
+        });
+      }
+
+      g.onFrame((dt) => {
+        if (state !== "play") return;
+        const now = songTime();
+        // пропущенные ноты
+        while (idx0 < notes.length && notes[idx0].hit) idx0++;
+        for (let i = idx0; i < notes.length; i++) {
+          const n = notes[i];
+          if (n.t > now - WIN.ok) break;
+          if (!n.hit) judge(n, 1);
+        }
+        if (!ended && ((notes.length && idx0 >= notes.length && now > notes[notes.length - 1].t + 1) || (A.track && now > A.track.duration + 0.5) || (!A.playing && now > 1))) finish(false);
+        flashes = flashes.filter((f) => (f.t += dt) < 0.35);
+      });
+
+      /* ---------- рисование (всегда, даже на паузе, чтобы было видно поле) ---------- */
+      const offDraw = V.onFrame(() => {
+        if (!g.alive) return;
+        draw();
+      });
+      g.cleanup(offDraw);
+
+      function draw() {
+        const w = cv.w, hh = cv.h;
+        ctx.clearRect(0, 0, w, hh);
+        const now = state === "play" || state === "done" ? songTime() : 0;
+        const scroll = DIFFS[diff].scroll;
+        const hy = hitY();
+        const R = Math.max(22, Math.min(40, w * 0.05));
+        const laneW = R * 2.8;
+
+        // дорожки
+        for (const lane of [6, 7]) {
+          const x = laneX(lane);
+          ctx.fillStyle = "rgba(255,255,255,.12)";
+          roundRect(ctx, x - laneW / 2, -10, laneW, hh + 20, 18);
+          ctx.fill();
+        }
+        // линии долей
+        if (A.track && state === "play") {
+          const bl = 60 / A.track.bpm;
+          const first = Math.ceil((now - A.track.offset) / bl);
+          for (let k = first; ; k++) {
+            const t = A.track.offset + k * bl;
+            const y = hy - ((t - now) / scroll) * hy;
+            if (y < -10) break;
+            ctx.strokeStyle = k % 4 === 0 ? "rgba(255,255,255,.35)" : "rgba(255,255,255,.14)";
+            ctx.lineWidth = k % 4 === 0 ? 3 : 2;
+            for (const lane of [6, 7]) {
+              const x = laneX(lane);
+              ctx.beginPath(); ctx.moveTo(x - laneW / 2 + 6, y); ctx.lineTo(x + laneW / 2 - 6, y); ctx.stroke();
+            }
+          }
+        }
+        // мишени
+        const bt = V.audio.beat();
+        for (const lane of [6, 7]) {
+          const x = laneX(lane);
+          const pulse = bt.live ? Math.exp(-bt.phase * 6) * 4 : 0;
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = "#17121f";
+          ctx.fillStyle = "rgba(255,255,255,.25)";
+          ctx.setLineDash([9, 7]);
+          ctx.beginPath(); ctx.arc(x, hy, R + 4 + pulse, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.font = `${Math.round(R * 0.55)}px Impact, Arial Black, sans-serif`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillStyle = "rgba(255,255,255,.75)";
+          ctx.fillText(lane === 6 ? "6 / A" : "7 / D", x, hy + R + 24);
+        }
+        // кольца попаданий
+        for (const f of flashes) {
+          const k = f.t / 0.35;
+          ctx.strokeStyle = f.lane === 6 ? `rgba(255,214,10,${1 - k})` : `rgba(255,79,163,${1 - k})`;
+          ctx.lineWidth = 8 * (1 - k) + 2;
+          ctx.beginPath(); ctx.arc(f.x, f.y, R + 6 + k * 40, 0, Math.PI * 2); ctx.stroke();
+        }
+        // ноты
+        if (state === "play" || state === "done") {
+          for (let i = idx0; i < notes.length; i++) {
+            const n = notes[i];
+            const y = hy - ((n.t - now) / scroll) * hy;
+            if (y < -R * 2) break;
+            if (n.hit && n.hit !== "miss") continue;
+            const x = laneX(n.lane);
+            const missed = n.hit === "miss";
+            ctx.globalAlpha = missed ? 0.3 : 1;
+            note(ctx, x, y, R, n.lane, n.dbl);
+            ctx.globalAlpha = 1;
+          }
+        }
+        // интерфейс: жизнь и комбо
+        if (state === "play" || state === "done") {
+          const bw = Math.min(260, w * 0.4), bx = (w - bw) / 2, by = 14;
+          ctx.fillStyle = "#fff8ec"; ctx.strokeStyle = "#17121f"; ctx.lineWidth = 3;
+          roundRect(ctx, bx, by, bw, 16, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = life > 0.35 ? "#3df5b0" : "#ff4fa3";
+          roundRect(ctx, bx + 3, by + 3, Math.max(0, (bw - 6) * life), 10, 5); ctx.fill();
+          if (combo >= 3) {
+            ctx.font = `${Math.round(Math.min(64, w * 0.09))}px Impact, Arial Black, sans-serif`;
+            ctx.textAlign = "center"; ctx.textBaseline = "top";
+            ctx.lineWidth = 6; ctx.strokeStyle = "#17121f"; ctx.fillStyle = combo >= 67 ? "#ffd60a" : "#fff";
+            ctx.strokeText("x" + combo, w / 2, by + 26); ctx.fillText("x" + combo, w / 2, by + 26);
+          }
+          if (now < 0) {
+            const c = Math.ceil(-now / 0.55);
+            ctx.font = `${Math.round(Math.min(140, w * 0.2))}px Impact, Arial Black, sans-serif`;
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.lineWidth = 8; ctx.strokeStyle = "#17121f"; ctx.fillStyle = c % 2 ? "#ff4fa3" : "#ffd60a";
+            const txt = c >= 3 ? "6" : c === 2 ? "7" : "GO";
+            ctx.strokeText(txt, w / 2, hh * 0.38); ctx.fillText(txt, w / 2, hh * 0.38);
+          }
+        }
+      }
+
+      function note(c, x, y, r, lane, dbl) {
+        c.lineWidth = 5;
+        c.strokeStyle = "#17121f";
+        c.fillStyle = lane === 6 ? "#ffd60a" : "#ff4fa3";
+        c.beginPath(); c.arc(x + 3, y + 4, r, 0, Math.PI * 2); c.fillStyle = "#17121f"; c.fill();
+        c.fillStyle = lane === 6 ? "#ffd60a" : "#ff4fa3";
+        c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.stroke();
+        if (dbl) { c.lineWidth = 3; c.strokeStyle = "#fff"; c.beginPath(); c.arc(x, y, r - 7, 0, Math.PI * 2); c.stroke(); }
+        c.font = `${Math.round(r * 1.3)}px Impact, Arial Black, sans-serif`;
+        c.textAlign = "center"; c.textBaseline = "middle";
+        c.lineWidth = 4; c.strokeStyle = "#17121f";
+        c.fillStyle = lane === 6 ? "#17121f" : "#fff";
+        if (lane === 7) c.strokeText("7", x, y + 2);
+        c.fillText(lane === 6 ? "6" : "7", x, y + 2);
+      }
+      function roundRect(c, x, y, w, hh, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + hh, r);
+        c.arcTo(x + w, y + hh, x, y + hh, r);
+        c.arcTo(x, y + hh, x, y, r);
+        c.arcTo(x, y, x + w, y, r);
+        c.closePath();
+      }
+
+      setup();
+
+      return {
+        pause() { if (state === "play") A.pause(); },
+        resume() { if (state === "play") A.play(); },
+        unmount() {
+          cv.canvas.removeEventListener("pointerdown", onDown);
+          A._noLoop = false;
+          if (state === "play") A.stop();
+          if (varya) varya.destroy();
+        },
+      };
+    },
+  });
+})();
+
+</script>
+<!-- игры -->
+<script data-src="games/catch.js">
+/* Лови 6 и 7: цифры падают в бит, Варя ловит 6 и 7 (подряд = 67!) и уворачивается от восьмёрок. */
+(function () {
+  "use strict";
+  const U = V.util;
+  const INK = "#17121f";
+  const FONT = 'Impact, "Arial Black", sans-serif';
+  const FILL = { 6: "#ffd60a", 7: "#ff4fa3", 8: "#ff3b3b" };
+  const NO8 = ["это не 6 и не 8!", "фу, восьмёрка!", "мимо кассы!", "нам не туда!"];
+
+  // цифра-стикер: тень, белая кайма, обводка, заливка
+  function num(c, txt, x, y, size, fill, rot) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(rot || 0);
+    c.font = size + "px " + FONT;
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.lineJoin = "round";
+    const o = size * 0.07;
+    c.strokeStyle = INK; c.lineWidth = size * 0.3; c.strokeText(txt, o, o * 1.3);
+    c.strokeStyle = "#fff"; c.lineWidth = size * 0.26; c.strokeText(txt, 0, 0);
+    c.strokeStyle = INK; c.lineWidth = size * 0.12; c.strokeText(txt, 0, 0);
+    c.fillStyle = fill; c.fillText(txt, 0, 0);
+    c.restore();
+  }
+  function heart(c, x, y, s, fill) {
+    c.beginPath();
+    c.moveTo(x, y + s * 0.9);
+    c.bezierCurveTo(x - s * 1.4, y - s * 0.1, x - s * 0.7, y - s * 1.1, x, y - s * 0.35);
+    c.bezierCurveTo(x + s * 0.7, y - s * 1.1, x + s * 1.4, y - s * 0.1, x, y + s * 0.9);
+    c.closePath();
+    c.fillStyle = fill; c.fill();
+    c.lineWidth = 3; c.strokeStyle = INK; c.lineJoin = "round"; c.stroke();
+  }
+  function toy(c, x, y, r, rot) {
+    c.save();
+    c.translate(x, y); c.rotate(rot);
+    c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2);
+    c.fillStyle = V.varyaColors.toy; c.fill();
+    c.lineWidth = 4; c.strokeStyle = INK; c.stroke();
+    c.save(); c.clip();
+    c.strokeStyle = "rgba(255,243,224,.65)"; c.lineWidth = 2.4; c.lineJoin = "round";
+    for (let k = -2; k <= 2; k++) {
+      c.beginPath();
+      for (let i = -6; i <= 6; i++) c.lineTo(i * r * 0.17, k * r * 0.36 + (i % 2 ? r * 0.1 : -r * 0.1));
+      c.stroke();
+    }
+    c.restore();
+    c.beginPath(); c.arc(-r * 0.3, -r * 0.35, r * 0.18, 0, Math.PI * 2);
+    c.fillStyle = "rgba(255,255,255,.5)"; c.fill();
+    c.strokeStyle = V.varyaColors.toyDark; c.lineWidth = 4; c.lineCap = "round";
+    c.beginPath(); c.moveTo(r * 0.3, -r * 0.95); c.quadraticCurveTo(r * 1.1, -r * 1.6, r * 1.3, -r * 0.8); c.stroke();
+    c.restore();
+  }
+
+  // Варя в иллюстрации карточки
+  function vart(id, opts, x, y, w, h) {
+    return V.varya.svg(Object.assign({ id }, opts)).replace("<svg ", `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
+  }
+
+  V.games.register({
+    id: "catch",
+    title: "Лови 6 и 7",
+    order: 2,
+    color: "#3df5b0",
+    desc: "Цифры падают в бит. Лови 6, потом 7 и получай 67. Восьмёрки не трогай!",
+    howto: [
+      "Лови падающие 6 и 7. Поймала 6, а следом 7 - получай бонус «67!». Восьмёрки ловить нельзя: это не 6 и не 8. Вязаная игрушка возвращает жизнь.",
+      "Управление: ← → или A D. На телефоне и с мышью Варя едет к пальцу.",
+    ],
+    art: () =>
+      `<svg viewBox="0 0 200 130">` +
+      `<path d="M0 118h200v12H0z" fill="#17121f" opacity=".25"/>` +
+      `<g stroke="#17121f" stroke-width="3" stroke-dasharray="3 7" opacity=".3"><path d="M32 4v34M158 14v34M112 0v28"/></g>` +
+      `<g font-family="Impact,Arial Black" font-size="34" text-anchor="middle" stroke-linejoin="round">` +
+      `<g transform="rotate(-12 32 48)"><text x="35" y="60" fill="#17121f" stroke="#17121f" stroke-width="12">6</text><text x="32" y="56" fill="#fff" stroke="#fff" stroke-width="9">6</text><text x="32" y="56" fill="#17121f" stroke="#17121f" stroke-width="5">6</text><text x="32" y="56" fill="#ffd60a">6</text></g>` +
+      `<g transform="rotate(10 160 58)"><text x="163" y="72" fill="#17121f" stroke="#17121f" stroke-width="12">7</text><text x="160" y="68" fill="#fff" stroke="#fff" stroke-width="9">7</text><text x="160" y="68" fill="#17121f" stroke="#17121f" stroke-width="5">7</text><text x="160" y="68" fill="#ff4fa3">7</text></g>` +
+      `<g transform="rotate(8 118 28)"><text x="120" y="42" fill="#17121f" stroke="#17121f" stroke-width="12">8</text><text x="118" y="39" fill="#fff" stroke="#fff" stroke-width="9">8</text><text x="118" y="39" fill="#17121f" stroke="#17121f" stroke-width="5">8</text><text x="118" y="39" fill="#ff3b3b">8</text></g>` +
+      `</g>` +
+      `<circle cx="118" cy="28" r="21" fill="none" stroke="#17121f" stroke-width="4" opacity=".0"/>` +
+      vart("cc1", { arms: "up", mood: "happy" }, 64, 46, 72, 84) +
+      `</svg>`,
+
+    mount(root, g) {
+      const cv = g.canvas();
+      const ctx = cv.ctx;
+      const IMG = {
+        idle: V.varya.img("idle"), six: V.varya.img("six"), seven: V.varya.img("seven"),
+        happy: V.varya.img("happy"), ouch: V.varya.img("ouch"),
+      };
+      let vw = 100, vh = 118, R = 32;
+      let x = cv.w / 2, vx = 0, target = null, keyL = false, keyR = false;
+      let items = [], t = 0, lives = 3, last = null, n67 = 0;
+      let pose = null, poseT = 0, spawnCd = 0, toyCd = 14, lastX = cv.w / 2, ended = false;
+      let prevPhase = 0, fx = [];
+
+      cv.onResize((w, hh) => {
+        vw = U.clamp(Math.min(w * 0.3, (hh * 0.3) / V.varya.aspect.full), 70, 190);
+        vh = vw * V.varya.aspect.full;
+        R = U.clamp(Math.min(w, hh) * 0.065, 26, 46);
+        x = U.clamp(x, vw * 0.4, w - vw * 0.4);
+      });
+
+      const speed = () => cv.h * (0.4 + Math.min(0.5, t * 0.0055));
+
+      function spawn(side) {
+        if (ended || spawnCd > 0) return;
+        spawnCd = 0.36;
+        const w = cv.w, m = R + 8;
+        let type = side;
+        const p8 = Math.min(0.36, 0.14 + t * 0.0018);
+        if (lives < 5 && toyCd <= 0 && Math.random() < 0.12) { type = "toy"; toyCd = 18 + U.rand(0, 10); }
+        else if (Math.random() < p8) type = 8;
+        const nx = U.clamp(lastX + U.rand(-0.42, 0.42) * w, m, w - m);
+        lastX = nx;
+        items.push({ type, x: nx, y: -R * 1.5, rot: U.rand(-0.3, 0.3), ph: U.rand(0, 6), gone: false });
+      }
+
+      g.onBeat((b) => spawn(b.side));
+
+      function grab(it) {
+        it.gone = true;
+        const top = cv.h - vh - 2;
+        if (it.type === 6) {
+          g.add(10); last = 6; g.sfx("six");
+          pose = "six"; poseT = 0.25;
+          g.pop(it.x, top, "6", { color: FILL[6], size: 52 });
+        } else if (it.type === 7) {
+          g.sfx("seven");
+          if (last === 6) {
+            g.add(67); n67++; V.count67.add(1); last = null;
+            g.sfx("coin"); pose = "happy"; poseT = 0.6;
+            g.pop(it.x, top - 20, "67!", { color: "var(--six)", size: 92, rot: -6 });
+            g.confetti(40, it.x, top);
+          } else {
+            g.add(10); last = 7; pose = "seven"; poseT = 0.25;
+            g.pop(it.x, top, "7", { color: FILL[7], size: 52 });
+          }
+        } else if (it.type === 8) {
+          last = null; lives--;
+          g.sfx("hit"); g.shake();
+          pose = "ouch"; poseT = 0.8;
+          g.pop(U.clamp(it.x, 120, cv.w - 120), top - 10, U.pick(NO8), { color: "#fff", size: 30 });
+          if (lives <= 0) {
+            ended = true;
+            g.over({
+              title: "ВАРЯ УСТАЛА",
+              text: n67 ? `Поймано 67: ${n67} ${U.plural(n67, ["раз", "раза", "раз"])}. Восьмёрки победили.` : "Восьмёрки победили. В следующий раз будет 67!",
+              delay: 600,
+            });
+          }
+        } else {
+          lives = Math.min(5, lives + 1);
+          g.sfx("meow"); pose = "happy"; poseT = 0.7;
+          g.pop(it.x, top - 10, "+ жизнь!", { color: "var(--orange)", size: 40 });
+        }
+      }
+
+      g.onKey((e) => {
+        const k = e.key.toLowerCase();
+        if (k === "arrowleft" || k === "a" || k === "ф") { keyL = true; target = null; return true; }
+        if (k === "arrowright" || k === "d" || k === "в") { keyR = true; target = null; return true; }
+      });
+      const onUp = (e) => {
+        const k = e.key.toLowerCase();
+        if (k === "arrowleft" || k === "a" || k === "ф") keyL = false;
+        if (k === "arrowright" || k === "d" || k === "в") keyR = false;
+      };
+      const onBlur = () => { keyL = keyR = false; };
+      window.addEventListener("keyup", onUp);
+      window.addEventListener("blur", onBlur);
+      g.cleanup(() => { window.removeEventListener("keyup", onUp); window.removeEventListener("blur", onBlur); });
+      const point = (e) => {
+        if (g.paused()) return;
+        target = e.clientX - cv.canvas.getBoundingClientRect().left;
+      };
+      cv.canvas.addEventListener("pointermove", point);
+      cv.canvas.addEventListener("pointerdown", point);
+
+      g.onFrame((dt) => {
+        t += dt;
+        spawnCd -= dt; toyCd -= dt;
+        if (poseT > 0) { poseT -= dt; if (poseT <= 0) pose = null; }
+        // движение
+        const w = cv.w;
+        const dir = (keyR ? 1 : 0) - (keyL ? 1 : 0);
+        if (dir) vx = dir * w * 0.95;
+        else if (target != null) {
+          const dx = target - x;
+          vx = Math.abs(dx) < 4 ? 0 : U.clamp(dx * 9, -w * 2.4, w * 2.4);
+        } else vx = 0;
+        x = U.clamp(x + vx * dt, vw * 0.4, w - vw * 0.4);
+        // дробные доли: иногда падает цифра на «и»
+        const ph = g.beat().phase;
+        if (prevPhase < 0.5 && ph >= 0.5 && Math.random() < Math.min(0.6, t / 80)) spawn(Math.random() < 0.5 ? 6 : 7);
+        prevPhase = ph;
+        // цифры
+        const sp = speed();
+        const top = cv.h - vh - 2, lineY = top + vh * 0.22;
+        for (const it of items) {
+          if (it.gone) continue;
+          it.y += sp * dt;
+          it.ph += dt * 2.2;
+          if (it.y + R * 0.7 >= lineY && it.y - R <= lineY + vh * 0.55 && Math.abs(it.x - x) <= vw * 0.46 + R * 0.25) {
+            grab(it);
+            if (ended) break;
+          } else if (it.y - R > cv.h) {
+            it.gone = true;
+            if (it.type === 6 || it.type === 7) last = null; // пропустила - цепочка сломалась
+          }
+        }
+        items = items.filter((i) => !i.gone);
+        fx = fx.filter((f) => (f.t += dt) < f.life);
+      });
+
+      /* ---------- рисование ---------- */
+      const offDraw = V.onFrame(() => { if (g.alive) draw(); });
+      g.cleanup(offDraw);
+
+      function draw() {
+        const w = cv.w, h = cv.h;
+        ctx.clearRect(0, 0, w, h);
+        // фон: огромная бледная 67 и пол
+        ctx.font = Math.round(Math.min(w, h) * 0.75) + "px " + FONT;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgba(255,255,255,.06)";
+        ctx.fillText("67", w / 2, h * 0.46);
+        ctx.fillStyle = "rgba(0,0,0,.18)";
+        ctx.fillRect(0, h - 10, w, 10);
+        ctx.fillStyle = INK;
+        ctx.fillRect(0, h - 12, w, 3);
+
+        // тень и Варя
+        const bt = V.audio.beat();
+        const bob = Math.exp(-bt.phase * 7) * (bt.live ? 5 : 2);
+        ctx.fillStyle = "rgba(0,0,0,.25)";
+        ctx.beginPath(); ctx.ellipse(x, h - 8, vw * 0.36, 8, 0, 0, Math.PI * 2); ctx.fill();
+        let name = pose;
+        if (!name) name = vx < -40 ? "six" : vx > 40 ? "seven" : "idle";
+        const img = IMG[name];
+        if (img.complete) {
+          const lean = U.clamp(vx / (w * 2), -0.06, 0.06);
+          ctx.save();
+          ctx.translate(x, h - 4);
+          ctx.rotate(lean);
+          ctx.drawImage(img, -vw / 2, -vh - bob, vw, vh);
+          ctx.restore();
+        }
+
+        // цифры
+        for (const it of items) {
+          if (it.type === "toy") toy(ctx, it.x, it.y, R * 0.8, it.rot * 2 + Math.sin(it.ph) * 0.4);
+          else num(ctx, String(it.type), it.x, it.y, R * 2.1, FILL[it.type], it.rot + Math.sin(it.ph) * 0.22);
+        }
+
+        // жизни
+        const slots = Math.max(3, lives);
+        for (let i = 0; i < slots; i++) heart(ctx, 26 + i * 34, 28, 11, i < lives ? "#ff4fa3" : "rgba(255,255,255,.2)");
+        // цепочка 6 -> 7
+        const cx = w - 92, cy = 28;
+        ctx.globalAlpha = 0.95;
+        for (const [k, dx] of [[6, 0], [7, 62]]) {
+          const on = (k === 6 && last === 6) || (k === 7 && last === 7);
+          ctx.beginPath(); ctx.arc(cx + dx, cy, 17, 0, Math.PI * 2);
+          ctx.fillStyle = on ? FILL[k] : "rgba(255,255,255,.18)"; ctx.fill();
+          ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+          ctx.font = "22px " + FONT; ctx.fillStyle = on ? INK : "rgba(255,255,255,.7)";
+          ctx.fillText(String(k), cx + dx, cy + 1);
+        }
+        ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = 3; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(cx + 24, cy); ctx.lineTo(cx + 38, cy); ctx.moveTo(cx + 33, cy - 5); ctx.lineTo(cx + 38, cy); ctx.lineTo(cx + 33, cy + 5); ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // подсказка в начале
+        if (t < 5 && !ended) {
+          const a = Math.min(1, (5 - t) / 1.5);
+          ctx.globalAlpha = a;
+          ctx.font = Math.round(Math.min(34, w * 0.06)) + "px " + FONT;
+          ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.fillStyle = "#fff"; ctx.lineJoin = "round";
+          const s = "6 и 7 - лови! 8 - не лови!";
+          ctx.strokeText(s, w / 2, h * 0.52); ctx.fillText(s, w / 2, h * 0.52);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      // отладка для автотестов (невидимо для игрока)
+      root.__dbg = () => ({ items, x, lives, last, vh, R, w: cv.w, h: cv.h });
+      return {
+        unmount() { /* слушатели на окне снимаются через g.cleanup */ },
+      };
+    },
+  });
+})();
+
+</script>
+<script data-src="games/find.js">
+/* Найди 67: среди обманок спрятаны «67». Нашла все - уровень побольше. Общий таймер 67 секунд. */
+(function () {
+  "use strict";
+  const { h } = V;
+  const U = V.util;
+
+  const START_TIME = 67;
+  const GAP = 6;
+  const MIN_TILE = 46;
+  const MAX_TILE = 112;
+  // [колонки, строки, сколько 67 спрятано]
+  const LEVELS = [
+    [3, 4, 2], [4, 4, 2], [4, 5, 3], [5, 5, 3], [5, 6, 4],
+    [6, 6, 4], [6, 7, 5], [7, 7, 5], [7, 8, 6], [8, 8, 6],
+  ];
+  const TILE_COLORS = ["#ffd60a", "#ff4fa3", "#3df5b0", "#ff8a1f", "#7cc4ff", "#fff8ec"];
+
+  const EASY = ["11", "12", "16", "17", "21", "25", "27", "36", "42", "56", "57", "60", "65", "70", "71", "81", "88", "99", "6", "7", "8", "13", "45", "52"];
+  const MID = ["61", "76", "68", "69", "66", "77", "87", "97", "86", "57", "47", "62", "63", "64", "65", "70", "78", "96", "98", "58"];
+  const HARD = ["6.7", "6,7", "167", "678", "6:7", "6/7", "6x7", "6+7", "607", "1067", "76", "66", "77", "68", "69", "8.7", "5.7", "6.1", "36.7"];
+
+  function decoy(L) {
+    const hd = Math.min(1, (L - 1) / 7);
+    const r = Math.random();
+    let pool;
+    if (r < hd * 0.55) pool = HARD;
+    else if (r < 0.25 + hd * 0.6) pool = MID;
+    else pool = EASY;
+    return U.pick(pool);
+  }
+
+  V.games.register({
+    id: "find",
+    title: "Найди 67",
+    order: 3,
+    tag: "67 сек",
+    color: "#ffd60a",
+    desc: "Среди обманок спрятаны 67. Найди все, пока тикают 67 секунд.",
+    howto: [
+      "Жми только на настоящие «67». Не 61, не 76, не 68, и вообще не 6.7. Нашла все на поле - поле станет больше, а обманки хитрее.",
+      "Верно: +1 секунда. Мимо: минус 3 секунды. Времени всего 67 секунд, конечно же.",
+    ],
+    art: () =>
+      `<svg viewBox="0 0 200 130"><g transform="translate(100 65) scale(.86) translate(-100 -65)">` +
+      [
+        [14, 12, "#ff4fa3", "61", -5, 0], [74, 8, "#3df5b0", "68", 4, 0], [134, 14, "#7cc4ff", "76", -3, 0],
+        [10, 70, "#fff8ec", "69", 5, 0], [72, 64, "#ffd60a", "67", -6, 1], [136, 70, "#ff8a1f", "66", 4, 0],
+      ].map(([x, y, c, t, r, hit]) =>
+        `<g transform="rotate(${r} ${x + 26} ${y + 24})"><rect x="${x + 3}" y="${y + 4}" width="52" height="48" rx="9" fill="#17121f"/>` +
+        `<rect x="${x}" y="${y}" width="52" height="48" rx="9" fill="${c}" stroke="#17121f" stroke-width="4"/>` +
+        `<text x="${x + 26}" y="${y + 35}" font-family="Impact,Arial Black" font-size="29" text-anchor="middle" fill="#17121f">${t}</text></g>` +
+        (hit ? `<circle cx="${x + 26}" cy="${y + 24}" r="38" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 6" opacity=".95"/>` : "")
+      ).join("") +
+      `</g></svg>`,
+
+    mount(root, g) {
+      let level = 0;
+      let time = START_TIME;
+      let found = 0;
+      let remaining = 0;
+      let locked = false;
+      let cols = 3, rows = 4;
+      let ended = false;
+
+      root.style.display = "flex";
+      root.style.flexDirection = "column";
+      root.style.padding = "8px 10px 10px";
+      root.style.gap = "8px";
+
+      /* ---------- шапка: Варя, таймер, уровень ---------- */
+      const varyaBox = h("div", { style: { width: "54px", flex: "0 0 auto", pointerEvents: "none" } });
+      const varya = V.varya.create(varyaBox, { mood: "smug" });
+      const timeNum = h("div", { class: "meme", style: { fontSize: "30px", lineHeight: "1", minWidth: "58px", textAlign: "right" }, text: String(START_TIME) });
+      const barFill = h("div", { style: { height: "100%", width: "100%", background: "#3df5b0", borderRadius: "7px", transition: "background .2s" } });
+      const bar = h("div", { style: { flex: "1", height: "20px", border: "3px solid #17121f", borderRadius: "10px", background: "#fff8ec", padding: "2px", boxShadow: "3px 3px 0 #17121f", minWidth: "40px" } }, barFill);
+      const lvlBadge = h("div", { class: "sticker", style: { padding: "4px 10px", fontFamily: "var(--meme)", fontSize: "18px", flex: "0 0 auto", boxShadow: "3px 3px 0 #17121f", background: "#ffd60a" }, text: "ур. 1" });
+      const hud = h("div", { style: { display: "flex", alignItems: "center", gap: "10px", flex: "0 0 auto", height: "64px" } }, varyaBox, bar, timeNum, lvlBadge);
+      const hint = h("div", { class: "meme", style: { textAlign: "center", fontSize: "18px", flex: "0 0 auto", lineHeight: "1.1" }, text: "" });
+      const field = h("div", { style: { flex: "1", minHeight: "0", display: "flex", alignItems: "center", justifyContent: "center", position: "relative" } });
+      const grid = h("div", { style: { display: "grid", gap: GAP + "px", touchAction: "manipulation" } });
+      field.appendChild(grid);
+      root.append(hud, hint, field);
+
+      let moodTimer = 0;
+      function mood(m, ms) {
+        varya.setMood(m, ms);
+      }
+
+      /* ---------- размеры ---------- */
+      function tileSize() {
+        const r = field.getBoundingClientRect();
+        const t = Math.floor(Math.min((r.width - GAP * (cols - 1)) / cols, (r.height - GAP * (rows - 1)) / rows));
+        return U.clamp(t, 30, MAX_TILE);
+      }
+      function layout() {
+        const t = tileSize();
+        grid.style.gridTemplateColumns = `repeat(${cols}, ${t}px)`;
+        grid.style.gridAutoRows = t + "px";
+        for (const el of grid.children) {
+          const len = el.dataset.t.length;
+          el.style.fontSize = Math.round(t * (len <= 2 ? 0.56 : len === 3 ? 0.44 : 0.34)) + "px";
+        }
+      }
+      const ro = new ResizeObserver(layout);
+      ro.observe(field);
+      g.cleanup(() => ro.disconnect());
+
+      /* ---------- уровень ---------- */
+      function startLevel() {
+        level++;
+        const cfg = LEVELS[Math.min(level, LEVELS.length) - 1];
+        const fr = field.getBoundingClientRect();
+        const maxC = Math.max(2, Math.floor((fr.width + GAP) / (MIN_TILE + GAP)));
+        const maxR = Math.max(2, Math.floor((fr.height + GAP) / (MIN_TILE + GAP)));
+        cols = Math.min(cfg[0], maxC);
+        rows = Math.min(cfg[1], maxR);
+        const total = cols * rows;
+        const targets = Math.min(cfg[2], Math.max(1, Math.floor(total / 5)));
+        remaining = targets;
+        lvlBadge.textContent = "ур. " + level;
+        hint.textContent = `найди 67: ${targets} шт.`;
+
+        const texts = [];
+        for (let i = 0; i < total; i++) texts.push(i < targets ? "67" : decoy(level));
+        U.shuffle(texts);
+        grid.innerHTML = "";
+        texts.forEach((t, i) => {
+          const el = h("div", {
+            "data-t": t,
+            "data-hit": t === "67" ? "1" : "0",
+            role: "button",
+            style: {
+              display: "flex", alignItems: "center", justifyContent: "center",
+              background: TILE_COLORS[(i * 5 + U.randi(0, 5)) % TILE_COLORS.length],
+              border: "3px solid #17121f", borderRadius: "10px", boxShadow: "3px 3px 0 #17121f",
+              fontFamily: "Impact, 'Arial Black', sans-serif", color: "#17121f",
+              cursor: "pointer", userSelect: "none", webkitUserSelect: "none",
+              transform: `rotate(${U.rand(-7, 7).toFixed(1)}deg)`, whiteSpace: "nowrap",
+            },
+            text: t,
+          });
+          el.addEventListener("pointerdown", (e) => { e.preventDefault(); pick(el); });
+          el.animate([{ transform: el.style.transform + " scale(0.2)", opacity: 0 }, { transform: el.style.transform + " scale(1)", opacity: 1 }],
+            { duration: 220, delay: i * 12, easing: "cubic-bezier(.3,1.6,.5,1)", fill: "backwards" });
+          grid.appendChild(el);
+        });
+        layout();
+        locked = false;
+      }
+
+      function center(el) {
+        const r = el.getBoundingClientRect(), rr = root.getBoundingClientRect();
+        return { x: r.left - rr.left + r.width / 2, y: r.top - rr.top + r.height / 2 };
+      }
+
+      function pick(el) {
+        if (g.paused() || locked || ended || el.dataset.done) return;
+        const c = center(el);
+        if (el.dataset.hit === "1") {
+          el.dataset.done = "1";
+          found++;
+          remaining--;
+          time = Math.min(99, time + 1);
+          g.add(67);
+          g.sfx(found % 2 ? "six" : "seven");
+          g.pop(c.x, c.y, "+1с", { color: "var(--six)", size: 38 });
+          varya.paw(found % 2 ? 6 : 7, 250);
+          mood("happy", 500);
+          const base = el.style.transform;
+          el.style.pointerEvents = "none";
+          el.animate([{ transform: base + " translateY(0) scale(1)", opacity: 1 }, { transform: base + " translateY(-90px) scale(1.5) rotate(25deg)", opacity: 0 }],
+            { duration: 420, easing: "ease-out", fill: "forwards" });
+          hint.textContent = remaining ? `ещё ${remaining}` : "";
+          if (remaining === 0) {
+            locked = true;
+            g.add(167);
+            time = Math.min(99, time + 2);
+            g.sfx("coin");
+            varya.jump();
+            g.pop(root.clientWidth / 2, root.clientHeight * 0.35, level % 2 ? "SIX!" : "SEVEN!", { color: level % 2 ? "var(--six)" : "var(--seven)", size: 84 });
+            if (level % 3 === 0) g.confetti(40);
+            setTimeout(() => { if (g.alive && !ended) startLevel(); }, 520);
+          }
+        } else {
+          time -= 3;
+          g.sfx("miss");
+          g.pop(c.x, c.y, "-3с", { color: "#fff", size: 40 });
+          mood("ouch", 600);
+          if (!V.reducedMotion) {
+            el.animate([{ translate: "0" }, { translate: "-8px" }, { translate: "8px" }, { translate: "-6px" }, { translate: "6px" }, { translate: "0" }], { duration: 320 });
+            el.animate([{ background: "#ff4fa3" }, { background: el.style.background }], { duration: 400 });
+          }
+        }
+      }
+
+      /* ---------- время ---------- */
+      g.onFrame((dt) => {
+        if (ended) return;
+        time -= dt;
+        const t = Math.max(0, time);
+        timeNum.textContent = String(Math.ceil(t));
+        barFill.style.width = U.clamp(t / START_TIME, 0, 1) * 100 + "%";
+        const low = t < 10;
+        barFill.style.background = low ? "#ff4fa3" : "#3df5b0";
+        timeNum.style.color = low ? "#ff4fa3" : "#fff";
+        if (t <= 0) {
+          ended = true;
+          mood("ouch");
+          g.sfx("lose");
+          g.over({
+            title: "ВРЕМЯ ВЫШЛО",
+            text: `Найдено 67: ${found}. Уровень ${level}. Варя говорит, что их было больше.`,
+          });
+        }
+      });
+
+      startLevel();
+
+      return {
+        unmount() { clearTimeout(moodTimer); varya.destroy(); },
+      };
+    },
+  });
+})();
+
+</script>
+<script data-src="games/flappy.js">
+/* Флэппи-Варя: летишь через колонны, в каждой два проёма - настоящий «67» и обманка под стеклом. */
+(function () {
+  "use strict";
+  const U = V.util;
+  const INK = "#17121f";
+  const FONT = 'Impact, "Arial Black", sans-serif';
+  const DECOYS = ["68", "76", "69", "61", "66", "6.7", "47", "57", "87", "7.6", "667", "6/7", "77", "56"];
+
+  function label(c, txt, x, y, size, fill, tcol, rot) {
+    c.save();
+    c.translate(x, y); c.rotate(rot || 0);
+    c.font = size + "px " + FONT;
+    const w = c.measureText(txt).width + size * 0.7, hh = size * 1.15;
+    c.lineJoin = "round"; c.lineWidth = 4; c.strokeStyle = INK;
+    c.fillStyle = INK; rr(c, -w / 2 + 3, -hh / 2 + 4, w, hh, 10); c.fill();
+    c.fillStyle = fill; rr(c, -w / 2, -hh / 2, w, hh, 10); c.fill(); c.stroke();
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillStyle = tcol; c.fillText(txt, 0, size * 0.04);
+    c.restore();
+  }
+  function rr(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function vart(id, opts, x, y, w, h, extra) {
+    return V.varya.svg(Object.assign({ id }, opts)).replace("<svg ", `<svg x="${x}" y="${y}" width="${w}" height="${h}" ${extra || ""} `);
+  }
+
+  V.games.register({
+    id: "flappy",
+    title: "Флэппи-Варя",
+    order: 4,
+    color: "#7cc4ff",
+    desc: "Лети сквозь проём «67». Другие числа под стеклом - это обманки!",
+    howto: [
+      "Жми, чтобы Варя подпрыгнула. В каждой колонне два проёма: пролететь можно только через тот, что подписан «67». Остальные закрыты стеклом.",
+      "Управление: пробел, ↑, клик или тап.",
+    ],
+    art: () =>
+      `<svg viewBox="0 0 200 130">` +
+      `<g fill="#fff" stroke="#17121f" stroke-width="3" opacity=".9"><path d="M14 40q0-12 12-12q4-9 14-4q10-4 14 6q10 0 10 10z"/><path d="M146 22q0-9 9-9q3-6 10-3q8-3 10 5q8 0 8 7z"/></g>` +
+      // колонна: сверху, середина, низ
+      `<g stroke="#17121f" stroke-width="4" stroke-linejoin="round">` +
+      `<rect x="118" y="-6" width="40" height="30" fill="#fff8ec"/><rect x="112" y="18" width="52" height="10" rx="3" fill="#fff8ec"/>` +
+      `<rect x="118" y="62" width="40" height="22" fill="#fff8ec"/><rect x="112" y="58" width="52" height="8" rx="3" fill="#fff8ec"/><rect x="112" y="80" width="52" height="8" rx="3" fill="#fff8ec"/>` +
+      `<rect x="118" y="108" width="40" height="30" fill="#fff8ec"/><rect x="112" y="104" width="52" height="10" rx="3" fill="#fff8ec"/>` +
+      `</g>` +
+      // стекло в нижнем проёме
+      `<rect x="120" y="88" width="36" height="16" fill="#7cc4ff" opacity=".55"/><g stroke="#17121f" stroke-width="2" opacity=".6"><path d="M128 88v16M138 88v16M148 88v16"/></g>` +
+      `<g font-family="Impact,Arial Black" font-size="15" text-anchor="middle">` +
+      `<rect x="121" y="30" width="34" height="22" rx="5" fill="#17121f" transform="translate(2 2)"/><rect x="121" y="30" width="34" height="22" rx="5" fill="#ffd60a" stroke="#17121f" stroke-width="3"/><text x="138" y="47" fill="#17121f">67</text>` +
+      `<rect x="121" y="90" width="34" height="13" rx="4" fill="#ff4fa3" stroke="#17121f" stroke-width="2.5"/><text x="138" y="101" font-size="11" fill="#fff">68</text>` +
+      `</g>` +
+      `<g transform="rotate(-14 58 70)">` + vart("cf1", { arms: "up", mood: "wow" }, 26, 36, 64, 75) + `</g>` +
+      `<path d="M10 118h180" stroke="#17121f" stroke-width="5"/>` +
+      `</svg>`,
+
+    mount(root, g) {
+      const cv = g.canvas();
+      const ctx = cv.ctx;
+      const IMG = { idle: V.varya.img("idle"), wow: V.varya.img("wow"), happy: V.varya.img("happy"), ouch: V.varya.img("ouch") };
+      const GROUND = 0.075;
+
+      let state = "ready"; // ready -> play -> dead
+      let w = cv.w, hh = cv.h, floorY = 0, vw = 60, vh = 70, hit = 16, gapH = 200, ww = 90, spacing = 400, baseSpeed = 250;
+      let y = 0, vy = 0, ang = 0, flapT = 0, t = 0;
+      let walls = [], passed = 0, mult = 1, nextUp = 6, upFlip = false;
+      let scroll = 0, deadT = 0, spin = 0, reason = "";
+      const cx = () => w * 0.27;
+
+      // облака и фоновые цифры: заранее раскиданы
+      const clouds = [];
+      for (let i = 0; i < 9; i++) clouds.push({ x: Math.random(), y: U.rand(0.05, 0.6), s: U.rand(0.6, 1.4), l: Math.random() < 0.5 ? 0 : 1 });
+      const bgNums = [];
+      for (let i = 0; i < 7; i++) bgNums.push({ x: Math.random(), y: U.rand(0.1, 0.8), n: i % 2 ? "7" : "6", s: U.rand(0.7, 1.3) });
+
+      cv.onResize((nw, nh) => {
+        const oldFloor = floorY || nh * (1 - GROUND);
+        w = nw; hh = nh;
+        floorY = hh * (1 - GROUND);
+        vw = U.clamp(hh * 0.14, 48, 100);
+        vh = vw * V.varya.aspect.full;
+        hit = vw * 0.27;
+        gapH = Math.max(floorY * 0.25, vh * 2.3);
+        ww = U.clamp(w * 0.12, 64, 104);
+        spacing = U.clamp(w * 0.58, 300, 700);
+        baseSpeed = U.clamp(w * 0.27, 150, 320);
+        if (!y) y = floorY * 0.5; else y = (y / oldFloor) * floorY;
+      });
+
+      function addWall(x) {
+        const mid = Math.max(floorY * 0.1, 50);
+        const m = floorY * 0.05;
+        const slack = Math.max(0, floorY - 2 * gapH - mid - 2 * m);
+        const top1 = m + U.rand(0, slack);
+        const top2 = top1 + gapH + mid;
+        const realTop = Math.random() < 0.5;
+        let dec;
+        do { dec = U.pick(DECOYS); } while (dec === "67");
+        walls.push({ x, top1, top2, realTop, dec, done: false, rot: U.rand(-0.06, 0.06), rot2: U.rand(-0.06, 0.06) });
+      }
+
+      function flap() {
+        if (state === "dead") return;
+        if (state === "ready") {
+          state = "play";
+          addWall(cx() + baseSpeed * 2.9);
+        }
+        vy = -floorY * 0.6;
+        flapT = 0.28;
+        g.sfx("jump");
+      }
+      g.onKey((e) => {
+        const k = e.key.toLowerCase();
+        if (e.key === " " || k === "arrowup" || k === "w" || k === "ц" || k === "enter") {
+          if (!e.repeat) flap();
+          return true;
+        }
+      });
+      cv.canvas.addEventListener("pointerdown", () => { if (!g.paused()) flap(); });
+
+      function crash(why) {
+        if (state === "dead") return;
+        state = "dead";
+        reason = why;
+        vy = -floorY * 0.35;
+        spin = U.rand(3, 5) * (Math.random() < 0.5 ? -1 : 1);
+        g.sfx("hit"); g.shake();
+        g.over({
+          title: why === "decoy" ? "ЭТО НЕ 67!" : why === "floor" ? "ВАРЯ УСТАЛА" : "БАМ!",
+          text: passed ? `Пролетела ${passed} ${U.plural(passed, ["колонну", "колонны", "колонн"])} через 67.` : "Проём 67 - с жёлтой табличкой. Стеклянные не годятся.",
+          delay: 700,
+        });
+      }
+
+      g.onFrame((dt) => {
+        t += dt;
+        flapT = Math.max(0, flapT - dt);
+        const grav = floorY * 1.95;
+        if (state === "ready") {
+          y = floorY * 0.5 + Math.sin(t * 3.2) * 9;
+          ang = Math.sin(t * 3.2) * 0.06;
+          scroll += baseSpeed * 0.5 * dt;
+          return;
+        }
+        const speed = baseSpeed * mult;
+        scroll += speed * dt;
+        vy += grav * dt;
+        y += vy * dt;
+        if (y < hit) { y = hit; if (vy < 0) vy = 0; }
+        ang = U.clamp(vy / (floorY * 1.2), -0.45, 0.9);
+        if (y + hit * 1.05 >= floorY) { y = floorY - hit * 1.05; crash("floor"); return; }
+
+        for (const wl of walls) wl.x -= speed * dt;
+        // следующая колонна появляется за правым краем
+        if (walls.length && walls[walls.length - 1].x + spacing + ww < w + 200) addWall(walls[walls.length - 1].x + spacing + ww);
+        walls = walls.filter((wl) => wl.x + ww > -30);
+
+        const px = cx();
+        for (const wl of walls) {
+          const realTop = wl.realTop ? wl.top1 : wl.top2;
+          const decTop = wl.realTop ? wl.top2 : wl.top1;
+          if (px + hit > wl.x && px - hit < wl.x + ww) {
+            const ok = y - hit * 0.8 >= realTop && y + hit * 0.8 <= realTop + gapH;
+            if (!ok) {
+              const inDec = y > decTop - hit * 0.5 && y < decTop + gapH + hit * 0.5;
+              crash(inDec ? "decoy" : "wall");
+              return;
+            }
+          }
+          if (!wl.done && wl.x + ww < px - hit) {
+            wl.done = true;
+            passed++;
+            g.add(1);
+            V.count67.add(1);
+            g.sfx("coin");
+            g.pop(px + 30, Math.max(90, y - vh * 0.7), "67!", { color: "var(--six)", size: 52 });
+            if (passed === nextUp) {
+              mult = Math.min(1.6, mult * 1.06);
+              nextUp += upFlip ? 7 : 6;
+              upFlip = !upFlip;
+              g.pop(w * 0.5, floorY * 0.2, "быстрее!", { color: "#fff", size: 34 });
+            }
+          }
+        }
+      });
+
+      /* ---------- рисование ---------- */
+      const offDraw = V.onFrame((f) => {
+        if (!g.alive) return;
+        if (state === "dead") {
+          // кувырок после столкновения (общий цикл уже остановлен оболочкой)
+          const dt = f.dt;
+          deadT += dt;
+          vy += floorY * 1.9 * dt;
+          y = Math.min(floorY - hit, y + vy * dt);
+          ang += spin * dt;
+          if (y >= floorY - hit) spin *= 0.9;
+        }
+        draw();
+      });
+      g.cleanup(offDraw);
+
+      function cloud(x, y, s, solid) {
+        ctx.beginPath();
+        ctx.arc(x, y, 20 * s, 0, Math.PI * 2);
+        ctx.arc(x + 24 * s, y - 10 * s, 26 * s, 0, Math.PI * 2);
+        ctx.arc(x + 54 * s, y, 20 * s, 0, Math.PI * 2);
+        ctx.rect(x, y - 2 * s, 54 * s, 20 * s);
+        ctx.fill();
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, hh);
+        // дальние холмы
+        ctx.fillStyle = "rgba(0,0,0,.14)";
+        const hs = 340, off = (scroll * 0.08) % hs;
+        for (let x = -hs - off; x < w + hs; x += hs) {
+          ctx.beginPath();
+          ctx.ellipse(x + hs / 2, floorY + 10, hs * 0.55, floorY * 0.2, 0, Math.PI, 0);
+          ctx.fill();
+        }
+        // бледные цифры
+        ctx.font = Math.round(hh * 0.18) + "px " + FONT;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgba(255,255,255,.08)";
+        for (const b of bgNums) {
+          const x = (((b.x * w - scroll * 0.06) % (w + 120)) + w + 120) % (w + 120) - 60;
+          ctx.fillText(b.n, x, b.y * floorY);
+        }
+        // облака в два слоя
+        for (const c of clouds) {
+          const sp = c.l ? 0.22 : 0.4;
+          const span = w + 260;
+          const x = (((c.x * span - scroll * sp) % span) + span) % span - 130;
+          ctx.fillStyle = c.l ? "rgba(255,255,255,.22)" : "rgba(255,248,236,.55)";
+          cloud(x, c.y * floorY, c.s * (c.l ? 0.8 : 1.1));
+        }
+
+        // колонны
+        for (const wl of walls) drawWall(wl);
+
+        // земля
+        ctx.fillStyle = "#2a1fa8";
+        ctx.fillRect(0, floorY, w, hh - floorY);
+        ctx.fillStyle = "#3df5b0";
+        ctx.fillRect(0, floorY, w, 12);
+        ctx.fillStyle = INK;
+        ctx.fillRect(0, floorY - 2, w, 4);
+        ctx.fillRect(0, floorY + 11, w, 3);
+        ctx.fillStyle = "rgba(255,255,255,.12)";
+        const sx = scroll % 40;
+        for (let x = -40 - sx; x < w + 40; x += 40) {
+          ctx.beginPath(); ctx.moveTo(x, hh); ctx.lineTo(x + 20, floorY + 16); ctx.lineTo(x + 30, floorY + 16); ctx.lineTo(x + 10, hh); ctx.fill();
+        }
+
+        // Варя
+        const img = state === "dead" ? IMG.ouch : flapT > 0 || vy < -40 ? IMG.wow : IMG.idle;
+        const px = cx();
+        ctx.fillStyle = "rgba(0,0,0,.16)";
+        const sh = U.clamp(1 - (floorY - y) / floorY, 0.3, 1);
+        ctx.beginPath(); ctx.ellipse(px, floorY - 3, vw * 0.35 * sh, 5, 0, 0, Math.PI * 2); ctx.fill();
+        if (img.complete) {
+          ctx.save();
+          ctx.translate(px, y);
+          ctx.rotate(ang);
+          ctx.drawImage(img, -vw / 2, -vh * 0.5, vw, vh);
+          ctx.restore();
+        }
+
+        if (state === "ready") {
+          const a = 0.75 + Math.sin(t * 5) * 0.25;
+          ctx.globalAlpha = a;
+          ctx.font = Math.round(Math.min(40, w * 0.07)) + "px " + FONT;
+          ctx.lineJoin = "round"; ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.fillStyle = "#fff";
+          const s = "ЖМИ - ВАРЯ ПРЫГНЕТ";
+          ctx.strokeText(s, w / 2, floorY * 0.2); ctx.fillText(s, w / 2, floorY * 0.2);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      function drawPart(x, y0, y1) {
+        if (y1 <= y0) return;
+        ctx.fillStyle = "#fff8ec";
+        ctx.fillRect(x, y0, ww, y1 - y0);
+        ctx.save();
+        ctx.beginPath(); ctx.rect(x, y0, ww, y1 - y0); ctx.clip();
+        ctx.strokeStyle = "rgba(75,58,242,.13)"; ctx.lineWidth = 9;
+        for (let k = -hh; k < ww + hh; k += 26) { ctx.beginPath(); ctx.moveTo(x + k, y1); ctx.lineTo(x + k + 120, y0 - 40); ctx.stroke(); }
+        ctx.restore();
+        ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.strokeRect(x, y0, ww, y1 - y0);
+      }
+      function cap(x, y0) {
+        ctx.fillStyle = "#fff8ec"; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+        rr(ctx, x - 7, y0, ww + 14, 16, 4); ctx.fill(); ctx.stroke();
+      }
+
+      function drawWall(wl) {
+        const x = wl.x;
+        const g1 = wl.top1, g2 = wl.top2;
+        drawPart(x, -6, g1);
+        drawPart(x, g1 + gapH, g2);
+        drawPart(x, g2 + gapH, floorY + 2);
+        cap(x, g1 - 16); cap(x, g1 + gapH); cap(x, g2 - 16); cap(x, g2 + gapH);
+        // проёмы: стекло на обманке
+        const decTop = wl.realTop ? g2 : g1;
+        const realT = wl.realTop ? g1 : g2;
+        ctx.fillStyle = "rgba(124,196,255,.42)";
+        ctx.fillRect(x, decTop, ww, gapH);
+        ctx.strokeStyle = "rgba(23,18,31,.55)"; ctx.lineWidth = 3;
+        for (let k = ww / 6; k < ww; k += ww / 6) { ctx.beginPath(); ctx.moveTo(x + k, decTop); ctx.lineTo(x + k, decTop + gapH); ctx.stroke(); }
+        ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(x + 8, decTop + gapH * 0.3); ctx.lineTo(x + ww * 0.55, decTop + 8); ctx.moveTo(x + 8, decTop + gapH * 0.6); ctx.lineTo(x + ww * 0.85, decTop + 12); ctx.stroke();
+        ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.strokeRect(x, decTop, ww, gapH);
+        // таблички
+        const fs = Math.min(ww * 0.52, 40);
+        label(ctx, "67", x + ww / 2, realT + gapH / 2, fs, "#ffd60a", INK, wl.rot);
+        label(ctx, wl.dec, x + ww / 2, decTop + gapH / 2, fs * 0.8, "#ff4fa3", "#fff", wl.rot2);
+      }
+
+      // отладка для автотестов (невидимо для игрока)
+      root.__dbg = () => ({ state, y, vy, walls, floorY, gapH, hit, ww, px: cx(), passed });
+      return {};
+    },
+  });
+})();
+
+</script>
+<script data-src="games/sweeper.js">
+/* 67-сапёр: мины это восьмёрки («это не 6 и не 8!»), флажок - лапка Вари. */
+(function () {
+  "use strict";
+  const { h } = V;
+  const U = V.util;
+
+  const SIZES = {
+    s: { name: "6×7", cols: 6, rows: 7, mines: 7, k: 1, par: 90 },
+    m: { name: "9×9", cols: 9, rows: 9, mines: 10, k: 2, par: 180 },
+    l: { name: "16×16", cols: 16, rows: 16, mines: 40, k: 4, par: 600 },
+  };
+  // цифры: цветные, в стиле сайта (6 и 7 - как на логотипе)
+  const NUM_COLORS = ["", "#2457ff", "#12a066", "#e0245e", "#6a2cd6", "#ff8a1f", "#ffd60a", "#ff4fa3", "#17121f"];
+  const PAW = (sz) =>
+    `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" style="display:block;pointer-events:none">` +
+    `<ellipse cx="20" cy="24" rx="15" ry="12" fill="#fffdf8" stroke="#7a4a24" stroke-width="3"/>` +
+    `<path d="M10 17q2.5-8 5.5-1M16 14q4-8 7-1M23 15q3-7 6.5-1" fill="#fffdf8" stroke="#7a4a24" stroke-width="2.4" stroke-linecap="round"/>` +
+    `<ellipse cx="20" cy="26" rx="7" ry="4.5" fill="#ffb1c2"/><circle cx="12.5" cy="20" r="2.2" fill="#ffb1c2"/><circle cx="20" cy="18.5" r="2.2" fill="#ffb1c2"/><circle cx="27.5" cy="20" r="2.2" fill="#ffb1c2"/></svg>`;
+
+  const fmtTime = (s) => V.util.fmtTime(s);
+
+  V.games.register({
+    id: "sweeper",
+    title: "67-сапёр",
+    order: 5,
+    color: "#ff4fa3",
+    desc: "Сапёр, где мины - восьмёрки. Вместо флажка лапка Вари.",
+    howto: [
+      "Открывай клетки и не наступай на восьмёрки («это не 6 и не 8!»). Цифра показывает, сколько восьмёрок рядом. Первый клик всегда безопасный.",
+      "Лапка (флажок): правая кнопка, долгий тап или кнопка «лапка» сверху. Клик по цифре с нужным числом лапок открывает соседей.",
+    ],
+    art: () =>
+      `<svg viewBox="0 0 200 130"><g transform="translate(100 65) scale(.86) translate(-100 -65)">` +
+      (() => {
+        let s = "";
+        const cells = [
+          ["1", 0, 0, 1], ["", 1, 0, 1], ["", 2, 0, 1], ["2", 3, 0, 1], ["", 4, 0, 0],
+          ["2", 0, 1, 1], ["", 1, 1, 1], ["1", 2, 1, 1], ["", 3, 1, 0], ["", 4, 1, 0],
+          ["paw", 0, 2, 0], ["", 1, 2, 1], ["1", 2, 2, 1], ["8", 3, 2, 0], ["", 4, 2, 0],
+        ];
+        for (const [t, cx, cy, open] of cells) {
+          const x = 8 + cx * 36, y = 8 + cy * 38;
+          s += `<rect x="${x + 2}" y="${y + 3}" width="33" height="33" rx="6" fill="#17121f"/>`;
+          s += `<rect x="${x}" y="${y}" width="33" height="33" rx="6" fill="${open ? "#fff8ec" : t === "8" ? "#ff4fa3" : "#ffd60a"}" stroke="#17121f" stroke-width="3.5"/>`;
+          if (t === "paw") s += `<g transform="translate(${x + 1.5} ${y + 1.5}) scale(.75)"><ellipse cx="20" cy="24" rx="15" ry="12" fill="#fffdf8" stroke="#7a4a24" stroke-width="3"/><ellipse cx="20" cy="26" rx="7" ry="4.5" fill="#ffb1c2"/><circle cx="12.5" cy="20" r="2.4" fill="#ffb1c2"/><circle cx="20" cy="18.5" r="2.4" fill="#ffb1c2"/><circle cx="27.5" cy="20" r="2.4" fill="#ffb1c2"/></g>`;
+          else if (t === "8") s += `<text x="${x + 16.5}" y="${y + 27}" font-family="Impact,Arial Black" font-size="26" text-anchor="middle" fill="#fff" stroke="#17121f" stroke-width="1.6" paint-order="stroke">8</text>`;
+          else if (t) s += `<text x="${x + 16.5}" y="${y + 26}" font-family="Impact,Arial Black" font-size="22" text-anchor="middle" fill="${t === "1" ? "#2457ff" : "#12a066"}">${t}</text>`;
+        }
+        return s;
+      })() +
+      `<g transform="rotate(8 170 100)"><rect x="140" y="82" width="52" height="30" rx="8" fill="#fff8ec" stroke="#17121f" stroke-width="3.5"/>` +
+      `<text x="166" y="105" font-family="Impact,Arial Black" font-size="19" text-anchor="middle" fill="#17121f">не 8!</text></g>` +
+      `</g></svg>`,
+
+    lowerIsBetter: false,
+
+    mount(root, g) {
+      let sizeKey = g.store.get("size", "s");
+      if (!SIZES[sizeKey]) sizeKey = "s";
+      let cfg = SIZES[sizeKey];
+      let cells = [];            // {mine, n, open, flag, el}
+      let cols = 0, rows = 0;
+      let state = "setup";       // setup | ready | play | done
+      let time = 0;
+      let opened = 0, flags = 0;
+      let flagMode = false;
+      let cell = 36;
+      let setupEl = null;
+      let held = null;
+
+      root.style.display = "flex";
+      root.style.flexDirection = "column";
+      root.style.alignItems = "center";
+      root.style.padding = "8px 8px 10px";
+      root.style.gap = "8px";
+      root.style.userSelect = "none";
+      root.style.webkitUserSelect = "none";
+
+      /* ---------- шапка ---------- */
+      const headImg = V.varya.img("headSmug").cloneNode();
+      headImg.style.cssText = "width:34px;height:auto;flex:0 0 auto";
+      const pill = (extra) => h("div", { class: "sticker", style: Object.assign({ padding: "3px 10px", fontFamily: "var(--meme)", fontSize: "20px", boxShadow: "3px 3px 0 #17121f", minWidth: "74px", textAlign: "center", fontWeight: "400" }, extra || {}) });
+      const minesEl = pill({ background: "#ff4fa3", color: "#fff" });
+      const timeEl = pill({ background: "#ffd60a" });
+      const flagBtn = h("button", { class: "btn small", style: { gap: "4px" }, "aria-label": "Режим лапки", onclick: () => setFlagMode(!flagMode) },
+        h("span", { html: PAW(22) }), h("span", { text: "лапка" }));
+      const sizeBtn = h("button", { class: "btn small", text: "размер", onclick: () => { if (state !== "done") showSetup(); } });
+      const hud = h("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", flexWrap: "wrap", flex: "0 0 auto" } }, headImg, minesEl, timeEl, flagBtn, sizeBtn);
+      const boardWrap = h("div", { style: { flex: "1", minHeight: "0", width: "100%", display: "flex", alignItems: "center", justifyContent: "center" } });
+      const board = h("div", { style: { display: "grid", gap: "3px", touchAction: "manipulation" } });
+      boardWrap.appendChild(board);
+      root.append(hud, boardWrap);
+
+      function setHead(name) { headImg.src = V.varya.img(name).src; }
+      function setFlagMode(on) {
+        flagMode = on;
+        flagBtn.classList.toggle("seven", on);
+        flagBtn.classList.toggle("six", false);
+      }
+      function updateHud() {
+        minesEl.textContent = "8 × " + (cfg.mines - flags);
+        timeEl.textContent = fmtTime(time);
+      }
+
+      /* ---------- выбор размера ---------- */
+      function showSetup() {
+        if (setupEl) setupEl.remove();
+        const btns = Object.keys(SIZES).map((k) => {
+          const best = g.store.get("bt:" + k, null);
+          return h("button", {
+            class: "btn" + (k === sizeKey ? " six" : ""),
+            style: { flexDirection: "column", gap: "0", padding: "8px 16px" },
+            onclick: () => { sizeKey = k; g.store.set("size", k); closeSetup(); newBoard(); },
+          }, h("span", { text: SIZES[k].name }),
+            h("span", { style: { fontSize: "11px", fontWeight: "700", opacity: ".7" }, text: best == null ? "без рекорда" : "лучшее " + fmtTime(best) }));
+        });
+        setupEl = h("div", { class: "overlay" }, h("div", { class: "panel sticker" },
+          h("h3", { class: "meme", text: "ВЫБЕРИ ПОЛЕ" }),
+          h("p", { text: "Мины - восьмёрки. 6×7 - 7 штук, легко. 16×16 - 40 штук, для сильных лапок." }),
+          h("div", { class: "btns" }, btns)));
+        root.appendChild(setupEl);
+        setTimeout(() => { const b = setupEl && setupEl.querySelector(".btn.six"); b && b.focus({ preventScroll: true }); }, 30);
+      }
+      function closeSetup() { if (setupEl) { setupEl.remove(); setupEl = null; } }
+
+      /* ---------- поле ---------- */
+      const idx = (c, r) => r * cols + c;
+      function neighbors(i) {
+        const c = i % cols, r = (i / cols) | 0, out = [];
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+          if (!dr && !dc) continue;
+          const cc = c + dc, rr = r + dr;
+          if (cc >= 0 && cc < cols && rr >= 0 && rr < rows) out.push(idx(cc, rr));
+        }
+        return out;
+      }
+
+      function fit() {
+        const r = boardWrap.getBoundingClientRect();
+        const gap = 3;
+        cell = Math.floor(Math.min((r.width - gap * (cols - 1)) / cols, (r.height - gap * (rows - 1)) / rows, 64));
+        cell = Math.max(18, cell);
+        board.style.gridTemplateColumns = `repeat(${cols}, ${cell}px)`;
+        board.style.gridAutoRows = cell + "px";
+        for (const c of cells) styleFont(c);
+      }
+      function styleFont(c) {
+        c.el.style.fontSize = Math.round(cell * 0.66) + "px";
+        const svg = c.el.querySelector("svg");
+        if (svg) { svg.setAttribute("width", Math.round(cell * 0.82)); svg.setAttribute("height", Math.round(cell * 0.82)); }
+      }
+      const ro = new ResizeObserver(fit);
+      ro.observe(boardWrap);
+      g.cleanup(() => ro.disconnect());
+
+      function newBoard() {
+        cfg = SIZES[sizeKey];
+        cols = cfg.cols; rows = cfg.rows;
+        cells = [];
+        board.innerHTML = "";
+        for (let i = 0; i < cols * rows; i++) {
+          const el = h("div", {
+            style: {
+              display: "flex", alignItems: "center", justifyContent: "center",
+              background: i % 2 ? "#ffd60a" : "#ffe45a", border: "3px solid #17121f", borderRadius: "8px",
+              boxShadow: "2px 2px 0 #17121f", fontFamily: "Impact, 'Arial Black', sans-serif", lineHeight: "1",
+              cursor: "pointer", overflow: "hidden",
+            },
+          });
+          const c = { mine: false, n: 0, open: false, flag: false, el, i };
+          bindCell(c);
+          cells.push(c);
+          board.appendChild(el);
+        }
+        state = "ready"; time = 0; opened = 0; flags = 0;
+        g.score(0);
+        setHead("headSmug");
+        updateHud();
+        fit();
+      }
+
+      // мины расставляем после первого клика: сам клик и соседи безопасны
+      function plant(safe) {
+        const banned = new Set([safe, ...neighbors(safe)]);
+        let pool = cells.map((_, i) => i).filter((i) => !banned.has(i));
+        if (pool.length < cfg.mines) pool = cells.map((_, i) => i).filter((i) => i !== safe);
+        U.shuffle(pool);
+        for (let k = 0; k < cfg.mines; k++) cells[pool[k]].mine = true;
+        cells.forEach((c, i) => { c.n = neighbors(i).filter((j) => cells[j].mine).length; });
+      }
+
+      /* ---------- ввод ---------- */
+      let lpTimer = 0, lpFired = false;
+      function bindCell(c) {
+        const el = c.el;
+        el.addEventListener("contextmenu", (e) => e.preventDefault());
+        el.addEventListener("pointerdown", (e) => {
+          if (g.paused() || state === "done") return;
+          e.preventDefault();
+          if (e.button === 2) { toggleFlag(c); lpFired = true; return; }
+          if (e.button > 0) return;
+          lpFired = false;
+          clearTimeout(lpTimer);
+          if (e.pointerType === "touch" || e.pointerType === "pen") {
+            lpTimer = setTimeout(() => {
+              if (!g.alive) return;
+              lpFired = true;
+              toggleFlag(c);
+              if (navigator.vibrate) { try { navigator.vibrate(15); } catch (er) { /* без вибро */ } }
+            }, 380);
+          }
+          held = c;
+        });
+        const up = (e) => {
+          clearTimeout(lpTimer);
+          if (held !== c) return;
+          held = null;
+          if (lpFired || g.paused() || state === "done") { lpFired = false; return; }
+          if (e.type === "pointercancel" || e.type === "pointerleave") return;
+          if (e.button > 0) return;
+          if (flagMode && !c.open) toggleFlag(c);
+          else reveal(c);
+        };
+        el.addEventListener("pointerup", up);
+        el.addEventListener("pointercancel", () => { clearTimeout(lpTimer); held = null; });
+        el.addEventListener("pointerleave", () => { clearTimeout(lpTimer); });
+      }
+
+      function toggleFlag(c) {
+        if (state === "done" || c.open) return;
+        c.flag = !c.flag;
+        flags += c.flag ? 1 : -1;
+        c.el.innerHTML = c.flag ? PAW(Math.round(cell * 0.82)) : "";
+        c.el.style.background = c.flag ? "#ff9ccb" : c.i % 2 ? "#ffd60a" : "#ffe45a";
+        g.sfx("flag");
+        if (c.flag && !V.reducedMotion) c.el.animate([{ transform: "scale(.5) rotate(-20deg)" }, { transform: "scale(1)" }], { duration: 160, easing: "ease-out" });
+        updateHud();
+      }
+
+      function showNumber(c) {
+        c.open = true;
+        c.el.style.background = "#fff8ec";
+        c.el.style.boxShadow = "none";
+        c.el.style.cursor = c.n ? "pointer" : "default";
+        c.el.style.borderColor = "#17121f55";
+        c.el.innerHTML = "";
+        if (c.n) {
+          c.el.textContent = String(c.n);
+          c.el.style.color = NUM_COLORS[c.n];
+          if (c.n === 6 || c.n === 7) c.el.style.webkitTextStroke = "1.5px #17121f";
+          c.el.style.paintOrder = "stroke fill";
+        }
+      }
+
+      function floodOpen(start) {
+        const stack = [start];
+        while (stack.length) {
+          const c = cells[stack.pop()];
+          if (c.open || c.flag || c.mine) continue;
+          showNumber(c);
+          opened++;
+          if (!c.n) for (const j of neighbors(c.i)) if (!cells[j].open) stack.push(j);
+        }
+      }
+
+      function updateScore() {
+        g.score(opened * cfg.k);
+      }
+
+      function reveal(c) {
+        if (state === "done") return;
+        if (c.flag) return;
+        if (c.open) { chord(c); return; }
+        if (state === "ready") { plant(c.i); state = "play"; }
+        if (c.mine) { boom(c); return; }
+        const before = opened;
+        floodOpen(c.i);
+        const gain = opened - before;
+        if (gain > 0) {
+          updateScore();
+          g.sfx(gain > 3 ? "pop" : "click");
+          if (gain >= 8) { setHead("headHappy"); }
+        }
+        checkWin();
+      }
+
+      function chord(c) {
+        if (!c.n) return;
+        const nb = neighbors(c.i);
+        const fl = nb.filter((j) => cells[j].flag).length;
+        if (fl !== c.n) return;
+        let hitMine = null;
+        const before = opened;
+        for (const j of nb) {
+          const d = cells[j];
+          if (d.open || d.flag) continue;
+          if (d.mine) { hitMine = d; break; }
+          floodOpen(j);
+        }
+        if (hitMine) { boom(hitMine); return; }
+        if (opened > before) { updateScore(); g.sfx("pop"); }
+        checkWin();
+      }
+
+      function drawMine(c, hit) {
+        c.el.innerHTML = "";
+        c.el.style.background = hit ? "#ff4fa3" : "#fff8ec";
+        c.el.style.boxShadow = "none";
+        c.el.style.color = hit ? "#fff" : "#17121f";
+        c.el.style.webkitTextStroke = hit ? "1.5px #17121f" : "0";
+        c.el.style.paintOrder = "stroke fill";
+        c.el.textContent = "8";
+      }
+
+      function boom(c) {
+        state = "done";
+        setHead("headOuch");
+        for (const d of cells) {
+          if (d.mine && !d.flag) drawMine(d, d === c);
+          else if (d.flag && !d.mine) { d.el.style.background = "#fff8ec"; d.el.style.opacity = ".55"; }
+        }
+        if (!V.reducedMotion) c.el.animate([{ transform: "scale(1)" }, { transform: "scale(1.5)" }, { transform: "scale(1)" }], { duration: 300 });
+        g.shake();
+        g.sfx("boom");
+        const r = c.el.getBoundingClientRect(), rr = root.getBoundingClientRect();
+        g.pop(r.left - rr.left + r.width / 2, r.top - rr.top, "это 8!", { color: "var(--seven)", size: 54 });
+        g.over({
+          title: "ОЙ, ВОСЬМЁРКА",
+          text: `Варя наступила на 8. Открыто клеток: ${opened}. Это не 6 и не 7, это именно 8.`,
+          delay: 900,
+        });
+      }
+
+      function checkWin() {
+        if (state !== "play") return;
+        if (opened < cells.length - cfg.mines) return;
+        state = "done";
+        setHead("headHappy");
+        const t = Math.floor(time);
+        const bonus = Math.max(0, cfg.par - t) * cfg.k;
+        g.add(bonus);
+        for (const d of cells) if (d.mine && !d.flag) { d.flag = true; d.el.innerHTML = PAW(Math.round(cell * 0.82)); d.el.style.background = "#ff9ccb"; }
+        flags = cfg.mines;
+        updateHud();
+        const bestKey = "bt:" + sizeKey;
+        const prev = g.store.get(bestKey, null);
+        let extra = "";
+        if (prev == null || t < prev) { g.store.set(bestKey, t); extra = prev == null ? "" : " Новый рекорд по времени!"; }
+        if (cfg.mines === 7) V.count67.add(1);
+        g.confetti(80);
+        g.sfx("win");
+        g.over({
+          win: true,
+          title: "ВСЕ 8 ОБОЙДЕНЫ",
+          text: `Поле ${cfg.name} за ${fmtTime(t)}, бонус за скорость +${bonus}.${extra}`,
+          delay: 700,
+        });
+      }
+
+      g.onFrame((dt) => {
+        if (state !== "play") return;
+        time += dt;
+        timeEl.textContent = fmtTime(time);
+      });
+
+      newBoard();
+      showSetup();
+
+      return {
+        unmount() { clearTimeout(lpTimer); },
+      };
+    },
+  });
+})();
+
+</script>
+<script data-src="games/pong.js">
+/* 67 пин-понг: лапка Вари против злобной Восьмёрки. Мячик - любимый вязаный клубок. До 7 очков. */
+(function () {
+  "use strict";
+  const U = V.util;
+
+  const W = 480, H = 640;           // логический размер поля
+  const WIN_SCORE = 7;
+  const PAD_W = 104, PAD_H = 26;
+  const PLAYER_Y = 566, OPP_Y = 118;
+  const BALL_R = 15;
+  const SPEED0 = 330, SPEED_MAX = 780, SPEEDUP = 1.045;
+  const MAX_ANGLE = 1.0;            // радианы от вертикали
+
+  function rrect(c, x, y, w, hh, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + hh, r);
+    c.arcTo(x + w, y + hh, x, y + hh, r);
+    c.arcTo(x, y + hh, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  V.games.register({
+    id: "pong",
+    title: "67 пин-понг",
+    order: 6,
+    tag: "до 7",
+    color: "#ff8a1f",
+    desc: "Лапка Вари против злобной Восьмёрки. Играем до 7, а выиграть 7:6 - особый случай.",
+    howto: [
+      "Двигай лапку мышкой или пальцем (или стрелками, A и D). Отбивай клубок: чем ближе к краю лапки, тем острее угол. Клубок разгоняется.",
+      "Играем до 7 очков. Если победишь ровно 7:6, случится кое-что очень 67-шное.",
+    ],
+    art: () =>
+      `<svg viewBox="0 0 200 130"><g transform="translate(100 65) scale(.86) translate(-100 -65)">` +
+      `<rect x="14" y="8" width="172" height="114" rx="10" fill="#fff" opacity=".22"/>` +
+      `<path d="M20 65H180" stroke="#17121f" stroke-width="3" stroke-dasharray="8 7" opacity=".55"/>` +
+      // восьмёрка с глазками
+      `<g transform="translate(100 30)"><text x="0" y="22" font-family="Impact,Arial Black" font-size="58" text-anchor="middle" fill="#7cc4ff" stroke="#17121f" stroke-width="5" paint-order="stroke">8</text>` +
+      `<circle cx="-8" cy="-6" r="6" fill="#fff" stroke="#17121f" stroke-width="2.5"/><circle cx="8" cy="-6" r="6" fill="#fff" stroke="#17121f" stroke-width="2.5"/>` +
+      `<circle cx="-7" cy="-4" r="2.6" fill="#17121f"/><circle cx="9" cy="-4" r="2.6" fill="#17121f"/>` +
+      `<path d="M-16 -15L-3 -10M16 -15L3 -10" stroke="#17121f" stroke-width="3.4" stroke-linecap="round"/></g>` +
+      // клубок
+      `<g transform="translate(138 78) rotate(25)"><circle r="13" fill="#ff8a1f" stroke="#17121f" stroke-width="4"/><path d="M-9 -4q9 -6 18 2M-10 4q10 -4 20 3M-3 -11q6 8 -1 20" fill="none" stroke="#fff3e0" stroke-width="2.2" opacity=".8"/></g>` +
+      `<path d="M138 66L128 52" stroke="#fff" stroke-width="3" stroke-dasharray="3 4" opacity=".7"/>` +
+      // лапка-ракетка
+      `<g transform="translate(88 106)"><rect x="-34" y="-12" width="68" height="22" rx="11" fill="#fffdf8" stroke="#17121f" stroke-width="4"/><ellipse cx="0" cy="-2" rx="12" ry="5.5" fill="#ffb1c2"/><circle cx="-18" cy="-4" r="3" fill="#ffb1c2"/><circle cx="18" cy="-4" r="3" fill="#ffb1c2"/></g>` +
+      `</g></svg>`,
+
+    mount(root, g) {
+      const cv = g.canvas();
+      const ctx = cv.ctx;
+      const head = V.varya.img("headSmug");
+      const headWow = V.varya.img("headWow");
+      const headOuch = V.varya.img("headOuch");
+      const headHappy = V.varya.img("headHappy");
+
+      let sc = 1, ox = 0, oy = 0;
+      cv.onResize((w, hh) => {
+        sc = Math.min((w - 12) / W, (hh - 12) / H);
+        ox = (w - W * sc) / 2;
+        oy = (hh - H * sc) / 2;
+      });
+
+      const P = { x: W / 2, target: W / 2, mood: "smug", moodT: 0 };
+      const O = { x: W / 2, aim: W / 2, think: 0, mood: 0, blink: 0, anger: 0 };
+      const ball = { x: W / 2, y: H / 2, vx: 0, vy: 0, speed: SPEED0, rot: 0, trail: [] };
+      let pScore = 0, oScore = 0, returns = 0;
+      let state = "serve";    // serve | play | point | done
+      let stateT = 1.1;
+      let serveDir = 1;       // 1 вниз к игроку, -1 вверх
+      let pulse = 0;
+      let flash = 0;
+      let banner = null;      // { text, t, color }
+      let keys = { l: false, r: false };
+      let inputMouse = false;
+      let hits = [];
+
+      /* ---------- ввод ---------- */
+      const toWorldX = (clientX) => {
+        const r = cv.canvas.getBoundingClientRect();
+        return (clientX - r.left - ox) / sc;
+      };
+      const move = (e) => { P.target = U.clamp(toWorldX(e.clientX), PAD_W / 2, W - PAD_W / 2); inputMouse = true; };
+      cv.canvas.addEventListener("pointermove", move);
+      cv.canvas.addEventListener("pointerdown", (e) => { move(e); try { cv.canvas.setPointerCapture(e.pointerId); } catch (er) { /* не критично */ } });
+
+      g.onKey((e) => {
+        const k = e.key.toLowerCase();
+        if (k === "arrowleft" || k === "a" || k === "ф") { keys.l = true; inputMouse = false; return true; }
+        if (k === "arrowright" || k === "d" || k === "в") { keys.r = true; inputMouse = false; return true; }
+      });
+      const up = (e) => {
+        const k = e.key.toLowerCase();
+        if (k === "arrowleft" || k === "a" || k === "ф") keys.l = false;
+        if (k === "arrowright" || k === "d" || k === "в") keys.r = false;
+      };
+      const blur = () => { keys.l = keys.r = false; };
+      window.addEventListener("keyup", up);
+      window.addEventListener("blur", blur);
+      g.cleanup(() => { window.removeEventListener("keyup", up); window.removeEventListener("blur", blur); });
+
+      g.onBeat(() => { pulse = 1; });
+
+      /* ---------- логика ---------- */
+      function resetBall(dir) {
+        ball.x = W / 2; ball.y = H / 2; ball.vx = 0; ball.vy = 0; ball.speed = SPEED0; ball.trail = [];
+        serveDir = dir;
+        state = "serve"; stateT = 1.1;
+      }
+      function launch() {
+        const a = U.rand(-0.5, 0.5);
+        ball.vx = Math.sin(a) * ball.speed;
+        ball.vy = Math.cos(a) * ball.speed * serveDir;
+        state = "play";
+      }
+      function setMood(m, t) { P.mood = m; P.moodT = t; }
+
+      function hitPaddle(px, dirY) {
+        const off = U.clamp((ball.x - px) / (PAD_W / 2 + BALL_R * 0.4), -1, 1);
+        ball.speed = Math.min(SPEED_MAX, ball.speed * SPEEDUP);
+        const a = off * MAX_ANGLE;
+        ball.vx = Math.sin(a) * ball.speed;
+        ball.vy = Math.cos(a) * ball.speed * dirY;
+        flash = 1;
+        hits.push({ x: ball.x, y: ball.y, t: 0 });
+      }
+
+      function score(who) {
+        if (who === "p") {
+          pScore++;
+          g.add(50);
+          g.sfx("coin");
+          setMood("happy", 1.0);
+          O.mood = 1; O.anger = 1;
+          banner = { text: "ОЧКО!", s: performance.now(), color: "#3df5b0" };
+        } else {
+          oScore++;
+          g.sfx("miss");
+          setMood("ouch", 1.0);
+          O.mood = 2;
+          banner = { text: "8 ОЧКО", s: performance.now(), color: "#ff4fa3" };
+        }
+        if (pScore >= WIN_SCORE || oScore >= WIN_SCORE) { finish(); return; }
+        state = "point"; stateT = 1.0;
+        serveDir = who === "p" ? -1 : 1; // мяч летит в сторону того, кто только что пропустил
+      }
+
+      function finish() {
+        state = "done";
+        if (pScore >= WIN_SCORE) {
+          g.add(100);
+          if (oScore === 6) {
+            // 7:6 - 67!
+            banner = { text: "6-7!!!", s: performance.now(), color: "#ffd60a", big: true };
+            V.count67.add(1);
+            g.confetti(160);
+            setTimeout(() => g.alive && g.confetti(90), 500);
+            setTimeout(() => g.alive && g.confetti(90), 1000);
+            g.sfx("win");
+            setMood("happy", 9);
+            g.over({
+              win: true,
+              title: "6-7!!!",
+              text: "Ровно 7:6. Варя в восторге, счётчик 67 вырос.",
+              delay: 1800,
+            });
+          } else {
+            setMood("happy", 9);
+            g.over({ win: true, title: "ВАРЯ ПОБЕДИЛА", text: `Счёт ${pScore}:${oScore}. Восьмёрка ушла считать свои петли.`, delay: 700 });
+          }
+        } else {
+          setMood("ouch", 9);
+          O.mood = 1;
+          g.over({ title: "ВОСЬМЁРКА ПОБЕДИЛА", text: `Счёт ${pScore}:${oScore}. Восьмёрка победила, но это временно.`, delay: 700 });
+        }
+      }
+
+      g.onFrame((dt) => {
+        pulse = Math.max(0, pulse - dt * 3.5);
+        flash = Math.max(0, flash - dt * 5);
+        P.moodT -= dt;
+        if (P.moodT <= 0) P.mood = "smug";
+        O.blink -= dt;
+        if (O.blink < -2.5) O.blink = 0.12;
+        hits = hits.filter((h2) => (h2.t += dt) < 0.3);
+        O.anger = Math.max(0, O.anger - dt * 0.6);
+        if (O.mood && state !== "done" && state !== "point") O.mood = 0;
+
+        // ракетка игрока
+        const half = PAD_W / 2;
+        if (keys.l || keys.r) {
+          const dir = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
+          P.x = U.clamp(P.x + dir * 640 * dt, half, W - half);
+          P.target = P.x;
+        } else {
+          const d = P.target - P.x;
+          const mx = 2200 * dt;
+          P.x = U.clamp(P.x + U.clamp(d, -mx, mx), half, W - half);
+        }
+
+        // ИИ: ограниченная скорость и «реакция» (обновляет цель раз в 0.14 с с ошибкой)
+        O.think -= dt;
+        if (O.think <= 0) {
+          O.think = 0.14;
+          const incoming = ball.vy < 0 && state === "play";
+          if (incoming) {
+            const err = (1 - Math.min(1, ball.speed / SPEED_MAX) * 0.2) * 38;
+            O.aim = ball.x + U.rand(-err, err) + (ball.y > H * 0.5 ? U.rand(-30, 30) : 0);
+          } else {
+            O.aim = W / 2 + Math.sin(performance.now() / 900) * 40;
+          }
+        }
+        const oSpeed = 250 + pScore * 12 + (oScore - pScore > 0 ? 20 : 0) + Math.min(80, (ball.speed - SPEED0) * 0.35);
+        const od = O.aim - O.x;
+        O.x = U.clamp(O.x + U.clamp(od, -oSpeed * dt, oSpeed * dt), half, W - half);
+
+        if (state === "serve" || state === "point") {
+          stateT -= dt;
+          if (stateT <= 0) {
+            if (state === "point") { resetBall(serveDir); }
+            else launch();
+          }
+          return;
+        }
+        if (state !== "play") return;
+
+        // мяч
+        ball.x += ball.vx * dt;
+        ball.y += ball.vy * dt;
+        ball.rot += (ball.vx * 0.02 + ball.vy * 0.012) * dt * 3;
+        ball.trail.push({ x: ball.x, y: ball.y });
+        if (ball.trail.length > 8) ball.trail.shift();
+        if (ball.x < BALL_R) { ball.x = BALL_R; ball.vx = Math.abs(ball.vx); g.sfx("click"); }
+        if (ball.x > W - BALL_R) { ball.x = W - BALL_R; ball.vx = -Math.abs(ball.vx); g.sfx("click"); }
+
+        // ракетка игрока
+        if (ball.vy > 0 && ball.y + BALL_R >= PLAYER_Y - PAD_H / 2 && ball.y - BALL_R <= PLAYER_Y + PAD_H / 2 &&
+            Math.abs(ball.x - P.x) <= half + BALL_R * 0.7) {
+          ball.y = PLAYER_Y - PAD_H / 2 - BALL_R;
+          hitPaddle(P.x, -1);
+          returns++;
+          g.add(1);
+          g.sfx(returns % 2 ? "six" : "seven");
+          setMood("wow", 0.25);
+          if (returns === 67) { g.pop(cv.w / 2, cv.h * 0.4, "67 ОТБИВАНИЙ!", { color: "var(--six)", size: 60 }); V.count67.add(1); g.confetti(60); }
+        }
+        // ракетка Восьмёрки
+        if (ball.vy < 0 && ball.y - BALL_R <= OPP_Y + PAD_H / 2 && ball.y + BALL_R >= OPP_Y - PAD_H / 2 &&
+            Math.abs(ball.x - O.x) <= half + BALL_R * 0.7) {
+          ball.y = OPP_Y + PAD_H / 2 + BALL_R;
+          hitPaddle(O.x, 1);
+          g.sfx("hit");
+        }
+        // голы
+        if (ball.y > H + BALL_R * 2) score("o");
+        else if (ball.y < -BALL_R * 2) score("p");
+      });
+
+      /* ---------- рисование ---------- */
+      function ink(c, w) { c.lineWidth = w; c.strokeStyle = "#17121f"; c.lineJoin = "round"; c.lineCap = "round"; }
+
+      function drawEight(c, x, y) {
+        const ang = O.anger;
+        const sh = Math.sin(performance.now() / 70) * ang * 2;
+        c.save();
+        c.translate(x + sh, y);
+        // тень-стикер ракетки
+        ink(c, 5);
+        c.fillStyle = "#17121f";
+        rrect(c, -PAD_W / 2 + 4, -PAD_H / 2 + 5, PAD_W, PAD_H, 13); c.fill();
+        c.fillStyle = "#7cc4ff";
+        rrect(c, -PAD_W / 2, -PAD_H / 2, PAD_W, PAD_H, 13); c.fill(); c.stroke();
+        // цифра 8 над ракеткой (она же «тело»)
+        c.save();
+        c.scale(0.8, 0.8);
+        c.translate(0, 10);
+        // сама восьмёрка: две пухлые петли, дырка в верхней, мордочка на нижней
+        const loops = [[0, -80, 22], [0, -38, 28]];
+        c.fillStyle = "#17121f";
+        for (const [lx0, ly0, r] of loops) { c.beginPath(); c.arc(lx0 + 4, ly0 + 5, r, 0, Math.PI * 2); c.fill(); }
+        ink(c, 5);
+        for (const [lx0, ly0, r] of loops) { c.beginPath(); c.arc(lx0, ly0, r, 0, Math.PI * 2); c.stroke(); }
+        c.fillStyle = "#7cc4ff";
+        for (const [lx0, ly0, r] of loops) { c.beginPath(); c.arc(lx0, ly0, r, 0, Math.PI * 2); c.fill(); }
+        c.fillStyle = "#3a2bd9"; ink(c, 4);
+        c.beginPath(); c.ellipse(0, -81, 7, 6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        // лицо
+        const lose = O.mood === 2; // она забила
+        const sad = O.mood === 1;
+        for (const s of [-1, 1]) {
+          const ex = s * 12, ey = -44;
+          if (O.blink > 0) {
+            ink(c, 4); c.beginPath(); c.moveTo(ex - 9, ey); c.lineTo(ex + 9, ey); c.stroke();
+          } else {
+            c.fillStyle = "#fff"; ink(c, 3.5);
+            c.beginPath(); c.arc(ex, ey, 8, 0, Math.PI * 2); c.fill(); c.stroke();
+            const lx = U.clamp((ball.x - x) / 60, -1, 1) * 3, ly = U.clamp((ball.y - y) / 300, -1, 1) * 3 + 2;
+            c.fillStyle = "#17121f";
+            c.beginPath(); c.arc(ex + lx * 0.7, ey + ly * 0.7, sad ? 2.6 : 3.6, 0, Math.PI * 2); c.fill();
+          }
+          // злые брови
+          ink(c, 5);
+          c.beginPath();
+          if (sad) { c.moveTo(ex - s * 9, ey - 10); c.lineTo(ex + s * 7, ey - 17); }
+          else { c.moveTo(ex + s * 10, ey - 16 - ang * 3); c.lineTo(ex - s * 7, ey - 8); }
+          c.stroke();
+        }
+        // рот в нижней петле
+        ink(c, 4);
+        c.beginPath();
+        if (lose) { c.arc(0, -28, 8, 0.1, Math.PI - 0.1); c.stroke(); }
+        else if (sad) { c.arc(0, -20, 7, Math.PI + 0.3, -0.3); c.stroke(); }
+        else { c.moveTo(-9, -26); c.lineTo(-3, -22); c.lineTo(3, -26); c.lineTo(9, -22); c.stroke(); }
+        c.restore();
+        c.restore();
+      }
+
+      function drawPaw(c, x, y) {
+        c.save();
+        c.translate(x, y);
+        ink(c, 5);
+        c.fillStyle = "#17121f";
+        rrect(c, -PAD_W / 2 + 4, -PAD_H / 2 + 5, PAD_W, PAD_H, 13); c.fill();
+        c.fillStyle = "#fffdf8";
+        rrect(c, -PAD_W / 2, -PAD_H / 2, PAD_W, PAD_H, 13); c.fill(); c.stroke();
+        // розовые подушечки
+        c.fillStyle = "#ffb1c2";
+        c.beginPath(); c.ellipse(0, 1, 15, 6.5, 0, 0, Math.PI * 2); c.fill();
+        for (const dx of [-27, 0, 27]) { c.beginPath(); c.arc(dx, -5 + (dx ? 1 : -1), 4.2, 0, Math.PI * 2); c.fill(); }
+        // пальчики-насечки
+        ink(c, 2.6); c.strokeStyle = "#c9a98a";
+        c.beginPath(); c.moveTo(-14, -10); c.lineTo(-14, -3); c.moveTo(14, -10); c.lineTo(14, -3); c.stroke();
+        c.restore();
+        // мордочка Вари выглядывает снизу
+        const im = P.mood === "happy" ? headHappy : P.mood === "ouch" ? headOuch : P.mood === "wow" ? headWow : head;
+        if (im.complete && im.naturalWidth) {
+          const hw = 58, hh = hw * V.varya.aspect.head;
+          c.drawImage(im, x - hw / 2, y + PAD_H / 2 - 4, hw, hh);
+        }
+      }
+
+      function drawBall(c, x, y, rot) {
+        c.save();
+        c.translate(x, y);
+        c.fillStyle = "rgba(23,18,31,.3)";
+        c.beginPath(); c.ellipse(4, 6, BALL_R, BALL_R * 0.9, 0, 0, Math.PI * 2); c.fill();
+        c.rotate(rot);
+        const gr = c.createRadialGradient(-5, -6, 2, 0, 0, BALL_R);
+        gr.addColorStop(0, "#ffb46a"); gr.addColorStop(1, "#e2700f");
+        c.fillStyle = gr;
+        ink(c, 4);
+        c.beginPath(); c.arc(0, 0, BALL_R, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.save();
+        c.beginPath(); c.arc(0, 0, BALL_R - 1, 0, Math.PI * 2); c.clip();
+        ink(c, 2); c.strokeStyle = "rgba(255,243,224,.85)";
+        c.beginPath(); c.arc(-4, -9, 12, 0.2, 2.4); c.stroke();
+        c.beginPath(); c.arc(6, 6, 12, 3.4, 5.6); c.stroke();
+        c.beginPath(); c.arc(-9, 6, 11, -1.4, 0.8); c.stroke();
+        c.beginPath(); c.moveTo(-6, 4); c.quadraticCurveTo(2, -4, 10, 2); c.stroke();
+        c.restore();
+        c.restore();
+      }
+
+      function drawText(c, text, x, y, size, color) {
+        c.font = size + "px Impact, 'Arial Black', sans-serif";
+        c.textAlign = "center"; c.textBaseline = "middle";
+        ink(c, Math.max(4, size / 8));
+        c.strokeText(text, x, y);
+        c.fillStyle = color; c.fillText(text, x, y);
+      }
+
+      const offDraw = V.onFrame(() => { if (g.alive) draw(); });
+      g.cleanup(offDraw);
+
+      function draw() {
+        const c = ctx;
+        c.clearRect(0, 0, cv.w, cv.h);
+        c.save();
+        c.translate(ox, oy);
+        c.scale(sc, sc);
+
+        // поле
+        c.fillStyle = "#17121f";
+        rrect(c, 6, 8, W, H, 18); c.fill();
+        c.fillStyle = "#3a2bd0";
+        ink(c, 6);
+        rrect(c, 0, 0, W, H, 18); c.fill();
+        c.save();
+        rrect(c, 0, 0, W, H, 18); c.clip();
+        // полосы-лучи под бит
+        for (let i = 0; i < 8; i++) {
+          c.fillStyle = i % 2 ? "rgba(255,255,255,.05)" : "rgba(255,255,255,0)";
+          c.fillRect(0, i * (H / 8), W, H / 8);
+        }
+        c.fillStyle = `rgba(255,255,255,${0.10 * pulse + 0.06 * flash})`;
+        c.fillRect(0, 0, W, H);
+        // середина
+        ink(c, 4); c.strokeStyle = `rgba(255,255,255,${0.35 + 0.35 * pulse})`;
+        c.setLineDash([14, 12]);
+        c.beginPath(); c.moveTo(14, H / 2); c.lineTo(W - 14, H / 2); c.stroke();
+        c.setLineDash([]);
+        c.beginPath(); c.arc(W / 2, H / 2, 46 + pulse * 6, 0, Math.PI * 2); c.stroke();
+        // счёт на поле
+        c.globalAlpha = 0.5;
+        drawText(c, String(oScore), 52, H / 2 - 40, 58, "#7cc4ff");
+        drawText(c, String(pScore), 52, H / 2 + 40, 58, "#fffdf8");
+        c.globalAlpha = 1;
+        c.restore();
+        ink(c, 6); c.strokeStyle = pulse > 0.3 ? "#ffd60a" : "#17121f";
+        rrect(c, 0, 0, W, H, 18); c.stroke();
+
+        // кольца отскоков
+        for (const h2 of hits) {
+          const k = h2.t / 0.3;
+          c.strokeStyle = `rgba(255,255,255,${1 - k})`; c.lineWidth = 5 * (1 - k) + 1;
+          c.beginPath(); c.arc(h2.x, h2.y, BALL_R + k * 30, 0, Math.PI * 2); c.stroke();
+        }
+        drawEight(c, O.x, OPP_Y);
+        drawPaw(c, P.x, PLAYER_Y);
+        // хвост мяча
+        for (let i = 0; i < ball.trail.length; i++) {
+          const t = ball.trail[i];
+          c.fillStyle = `rgba(255,138,31,${(i / ball.trail.length) * 0.25})`;
+          c.beginPath(); c.arc(t.x, t.y, BALL_R * (0.4 + 0.5 * i / ball.trail.length), 0, Math.PI * 2); c.fill();
+        }
+        drawBall(c, ball.x, ball.y, ball.rot);
+
+        // подача: отсчёт
+        if (state === "serve") {
+          const n = Math.ceil(stateT / 0.37);
+          drawText(c, n >= 3 ? "6" : n === 2 ? "7" : "ПОГНАЛИ", W / 2, H / 2 - 100, n >= 2 ? 90 : 56, n % 2 ? "#ffd60a" : "#ff4fa3");
+        }
+        if (banner && !banner.big && (performance.now() - banner.s) / 1000 > 0.9) banner = null;
+        if (banner) {
+          const k = Math.min(1, ((performance.now() - banner.s) / 1000) / 0.15);
+          const size = banner.big ? 150 + Math.sin(performance.now() / 90) * 8 : 54;
+          c.save();
+          c.translate(W / 2, H / 2 - (banner.big ? 20 : 120));
+          c.rotate(banner.big ? Math.sin(performance.now() / 160) * 0.08 - 0.05 : -0.06);
+          c.scale(0.4 + 0.6 * k, 0.4 + 0.6 * k);
+          drawText(c, banner.text, 0, 0, size, banner.color);
+          c.restore();
+        }
+        c.restore();
+      }
+
+      return {
+        unmount() {
+          cv.canvas.removeEventListener("pointermove", move);
+        },
+      };
+    },
+  });
+})();
+
+</script>
+<script data-src="games/snake.js">
+/* Змейка 67: Варя ползёт по сетке, ест 6, потом 7 = «67!». Стены и свой хвост - запутаться. */
+(function () {
+  "use strict";
+  const U = V.util;
+  const INK = "#17121f";
+  const FONT = 'Impact, "Arial Black", sans-serif';
+  const FILL = { 6: "#ffd60a", 7: "#ff4fa3" };
+  const DIRS = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
+
+  function rr(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function vart(id, opts, x, y, w, h) {
+    return V.varya.svg(Object.assign({ id }, opts)).replace("<svg ", `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
+  }
+  const seg = (x, y, tail) =>
+    `<rect x="${x}" y="${y}" width="22" height="22" rx="7" fill="${tail ? "#fffdf8" : "#f8d4a4"}" stroke="#17121f" stroke-width="3.5"/>` +
+    `<ellipse cx="${x + 4}" cy="${y + 22}" rx="5" ry="3.4" fill="#fffdf8" stroke="#17121f" stroke-width="2.5"/>` +
+    `<ellipse cx="${x + 18}" cy="${y + 1}" rx="5" ry="3.4" fill="#fffdf8" stroke="#17121f" stroke-width="2.5"/>`;
+
+  V.games.register({
+    id: "snake",
+    title: "Змейка 67",
+    order: 7,
+    color: "#ff8a1f",
+    desc: "Варя-змейка ест 6, а следом 7. Получилось 67 - большие очки!",
+    howto: [
+      "Съешь 6, а затем 7 - выйдет «67!» и много очков. Если порядок сбился, очки совсем маленькие. Стены и свой хвост - Варя запутается.",
+      "Управление: стрелки или WASD. На телефоне - свайпы по полю.",
+    ],
+    art: () =>
+      `<svg viewBox="0 0 200 130">` +
+      `<g opacity=".14" fill="#17121f">` +
+      [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => [0, 1, 2, 3, 4].map((j) => ((i + j) % 2 ? `<rect x="${i * 24 - 8}" y="${j * 28 - 8}" width="24" height="28"/>` : "")).join("")).join("") +
+      `</g>` +
+      `<path d="M14 100H72V54" fill="none" stroke="#17121f" stroke-width="3" stroke-dasharray="1 0" opacity="0"/>` +
+      seg(8, 88, true) + seg(30, 88) + seg(52, 88) + seg(74, 88) + seg(74, 66) + seg(74, 44) +
+      vart("sk1", { head: true, mood: "happy" }, 66, 8, 44, 48) +
+      `<g font-family="Impact,Arial Black" font-size="30" text-anchor="middle">` +
+      `<g transform="rotate(-8 140 52)"><text x="143" y="63" fill="#17121f" stroke="#17121f" stroke-width="11">6</text><text x="140" y="60" fill="#fff" stroke="#fff" stroke-width="8">6</text><text x="140" y="60" fill="#17121f" stroke="#17121f" stroke-width="4">6</text><text x="140" y="60" fill="#ffd60a">6</text></g>` +
+      `<g transform="rotate(9 168 100)"><text x="171" y="111" fill="#17121f" stroke="#17121f" stroke-width="11">7</text><text x="168" y="108" fill="#fff" stroke="#fff" stroke-width="8">7</text><text x="168" y="108" fill="#17121f" stroke="#17121f" stroke-width="4">7</text><text x="168" y="108" fill="#ff4fa3">7</text></g>` +
+      `</g></svg>`,
+
+    mount(root, g) {
+      const cv = g.canvas();
+      const ctx = cv.ctx;
+      const C = V.varyaColors;
+      const HEAD = { chill: V.varya.img("headChill"), smug: V.varya.img("headSmug"), happy: V.varya.img("headHappy"), ouch: V.varya.img("headOuch") };
+
+      // размер поля фиксируем при запуске, потом только подгоняем клетку под экран
+      const W0 = cv.w, H0 = cv.h;
+      const cell0 = U.clamp(Math.round(Math.min(W0, H0) / 15), 26, 46);
+      const HUD = 40;
+      const COLS = U.clamp(Math.floor((W0 - 16) / cell0), 9, 28);
+      const ROWS = U.clamp(Math.floor((H0 - HUD - 12) / cell0), 8, 28);
+      let cell = cell0, ox = 0, oy = 0;
+      cv.onResize((w, hh) => {
+        cell = Math.max(10, Math.floor(Math.min((w - 16) / COLS, (hh - HUD - 12) / ROWS)));
+        ox = Math.round((w - cell * COLS) / 2);
+        oy = Math.round(HUD + (hh - HUD - cell * ROWS) / 2);
+      });
+
+      let snake, prev, dir, queue, food, last, n67, eaten, state, timer, step, moodT, mood, deadAt, hint;
+      function init() {
+        const cx = Math.floor(COLS / 2), cy = Math.floor(ROWS / 2);
+        snake = [{ x: cx, y: cy }, { x: cx - 1, y: cy }, { x: cx - 2, y: cy }];
+        prev = snake.map((s) => ({ x: s.x, y: s.y }));
+        dir = DIRS.right; queue = [];
+        food = []; last = null; n67 = 0; eaten = 0;
+        state = "wait"; timer = 0; step = 0.19; moodT = 0; mood = "chill"; hint = 0;
+        place(6); place(7);
+      }
+      function free(x, y) {
+        return !snake.some((s) => s.x === x && s.y === y) && !food.some((f) => f.x === x && f.y === y);
+      }
+      function place(type) {
+        for (let tries = 0; tries < 400; tries++) {
+          const x = U.randi(0, COLS - 1), y = U.randi(0, ROWS - 1);
+          if (free(x, y)) { food.push({ type, x, y }); return; }
+        }
+        // поле почти заполнено - берём первую свободную клетку
+        for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (free(x, y)) { food.push({ type, x, y }); return; }
+      }
+      init();
+
+      const cellC = (x, y) => ({ x: ox + (x + 0.5) * cell, y: oy + (y + 0.5) * cell });
+
+      /* ---------- управление ---------- */
+      function turn(d) {
+        if (state === "dead") return;
+        const ref = queue.length ? queue[queue.length - 1] : dir;
+        if (d === ref || (d.x === -ref.x && d.y === -ref.y)) return;
+        if (state === "wait") { state = "run"; timer = 0; }
+        if (queue.length < 2) queue.push(d);
+      }
+      g.onKey((e) => {
+        const k = e.key.toLowerCase();
+        let d = null;
+        if (k === "arrowup" || k === "w" || k === "ц") d = DIRS.up;
+        else if (k === "arrowdown" || k === "s" || k === "ы") d = DIRS.down;
+        else if (k === "arrowleft" || k === "a" || k === "ф") d = DIRS.left;
+        else if (k === "arrowright" || k === "d" || k === "в") d = DIRS.right;
+        if (!d) return;
+        turn(d);
+        return true;
+      });
+      let sx = 0, sy = 0, swiping = false;
+      cv.canvas.addEventListener("pointerdown", (e) => { sx = e.clientX; sy = e.clientY; swiping = true; });
+      cv.canvas.addEventListener("pointermove", (e) => {
+        if (!swiping || g.paused()) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+        turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? DIRS.right : DIRS.left) : (dy > 0 ? DIRS.down : DIRS.up));
+        sx = e.clientX; sy = e.clientY;
+      });
+      const endSwipe = () => { swiping = false; };
+      cv.canvas.addEventListener("pointerup", endSwipe);
+      cv.canvas.addEventListener("pointercancel", endSwipe);
+
+      /* ---------- ход ---------- */
+      function die() {
+        state = "dead";
+        mood = "ouch"; moodT = 99;
+        g.sfx("lose"); g.shake();
+        g.over({
+          title: "ВАРЯ ЗАПУТАЛАСЬ",
+          text: `Длина ${snake.length}. ` + (n67 ? `Собрано 67: ${n67} ${U.plural(n67, ["раз", "раза", "раз"])}.` : "67 пока не вышло, в следующий раз!"),
+          delay: 700,
+        });
+      }
+      function advance() {
+        if (queue.length) dir = queue.shift();
+        const head = snake[0];
+        const nx = head.x + dir.x, ny = head.y + dir.y;
+        prev = snake.map((s) => ({ x: s.x, y: s.y }));
+        if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS) return die();
+        const fi = food.findIndex((f) => f.x === nx && f.y === ny);
+        // хвост освободится, если не растём
+        const body = fi >= 0 ? snake : snake.slice(0, -1);
+        if (body.some((s) => s.x === nx && s.y === ny)) return die();
+        snake.unshift({ x: nx, y: ny });
+        if (fi < 0) { snake.pop(); return; }
+        const f = food[fi];
+        food.splice(fi, 1);
+        eaten++;
+        const p = cellC(nx, ny);
+        if (last === 6 && f.type === 7) {
+          g.add(67); n67++; V.count67.add(1); last = null;
+          g.sfx("coin"); g.sfx("win");
+          g.pop(p.x, p.y - 10, "67!", { color: "var(--six)", size: 84, rot: -6 });
+          g.confetti(36, p.x, p.y);
+          mood = "happy"; moodT = 0.8;
+        } else {
+          g.add(3); last = f.type;
+          g.sfx(f.type === 6 ? "six" : "seven");
+          g.pop(p.x, p.y - 10, "+3", { color: f.type === 6 ? "var(--six)" : "var(--seven)", size: 34 });
+          mood = "happy"; moodT = 0.35;
+        }
+        place(f.type);
+        step = Math.max(0.1, 0.19 - 0.003 * (snake.length - 3));
+      }
+
+      g.onFrame((dt) => {
+        hint += dt;
+        if (moodT > 0 && state !== "dead") { moodT -= dt; if (moodT <= 0) mood = "chill"; }
+        if (state !== "run") return;
+        timer += dt;
+        // шаг чуть подтягивается под долю, чтобы змейка ползла в такт
+        let n = 0;
+        while (timer >= step && state === "run" && n++ < 3) { timer -= step; advance(); }
+      });
+
+      /* ---------- рисование ---------- */
+      const offDraw = V.onFrame(() => { if (g.alive) draw(); });
+      g.cleanup(offDraw);
+
+      function numSticker(txt, x, y, r, fill, pulse) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(pulse, pulse);
+        ctx.fillStyle = INK;
+        ctx.beginPath(); ctx.arc(r * 0.1, r * 0.14, r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = fill; ctx.lineWidth = 3.5; ctx.strokeStyle = INK;
+        ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = Math.round(r * 1.45) + "px " + FONT;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.lineJoin = "round";
+        ctx.fillStyle = txt === "7" ? "#fff" : INK;
+        if (txt === "7") { ctx.lineWidth = r * 0.22; ctx.strokeStyle = INK; ctx.strokeText(txt, 0, r * 0.06); }
+        ctx.fillText(txt, 0, r * 0.06);
+        ctx.restore();
+      }
+
+      function draw() {
+        const w = cv.w, hh = cv.h;
+        ctx.clearRect(0, 0, w, hh);
+        const fw = cell * COLS, fh = cell * ROWS;
+        // поле
+        ctx.fillStyle = INK; ctx.fillRect(ox + 5, oy + 6, fw, fh);
+        ctx.fillStyle = "#5a4bf5"; ctx.fillRect(ox, oy, fw, fh);
+        ctx.fillStyle = "rgba(0,0,0,.12)";
+        for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if ((x + y) & 1) ctx.fillRect(ox + x * cell, oy + y * cell, cell, cell);
+        ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.strokeRect(ox, oy, fw, fh);
+
+        const bt = V.audio.beat();
+        const pulse = 1 + Math.exp(-bt.phase * 6) * (bt.live ? 0.1 : 0.05);
+
+        // еда
+        for (const f of food) {
+          const p = cellC(f.x, f.y);
+          const want = last === 6 && f.type === 7;
+          if (want) {
+            ctx.strokeStyle = "rgba(255,255,255," + (0.5 + Math.sin(hint * 8) * 0.3) + ")";
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(p.x, p.y, cell * (0.62 + Math.sin(hint * 8) * 0.06), 0, Math.PI * 2); ctx.stroke();
+          }
+          numSticker(String(f.type), p.x, p.y, cell * 0.43, FILL[f.type], want ? pulse * 1.08 : pulse);
+        }
+
+        // тело (сначала хвост, голова поверх)
+        const a = state === "run" ? U.clamp(timer / step, 0, 1) : state === "dead" ? 1 : 0;
+        const pts = snake.map((s, i) => {
+          const pv = prev[i] || prev[prev.length - 1] || s;
+          const x = pv.x + (s.x - pv.x) * a, y = pv.y + (s.y - pv.y) * a;
+          return { x: ox + (x + 0.5) * cell, y: oy + (y + 0.5) * cell };
+        });
+        for (let i = pts.length - 1; i >= 1; i--) {
+          const p = pts[i], q = pts[i - 1];
+          let dx = q.x - p.x, dy = q.y - p.y;
+          const l = Math.hypot(dx, dy) || 1;
+          dx /= l; dy /= l;
+          const s = cell * 0.88, tail = i === pts.length - 1;
+          const sz = tail ? s * 0.86 : s;
+          ctx.lineJoin = "round";
+          ctx.fillStyle = tail ? C.chest : i & 1 ? C.fur : C.furLight;
+          ctx.lineWidth = 3; ctx.strokeStyle = INK;
+          rr(ctx, p.x - sz / 2, p.y - sz / 2, sz, sz, sz * 0.3); ctx.fill(); ctx.stroke();
+          if (!tail) {
+            ctx.strokeStyle = C.stripes; ctx.lineWidth = Math.max(2, cell * 0.08); ctx.lineCap = "round";
+            const px = -dy, py = dx;
+            ctx.beginPath();
+            ctx.moveTo(p.x + px * sz * 0.2 - dx * sz * 0.05, p.y + py * sz * 0.2 - dy * sz * 0.05);
+            ctx.lineTo(p.x - px * sz * 0.2 - dx * sz * 0.05, p.y - py * sz * 0.2 - dy * sz * 0.05);
+            ctx.stroke();
+          }
+          // белые носочки по бокам, шагают по очереди
+          const px = -dy, py = dx;
+          const sw = Math.sin(hint * 9 + i * 1.7) * cell * 0.07;
+          for (const sd of [-1, 1]) {
+            const ex = p.x + px * sd * sz * 0.48 + dx * sw * sd, ey = p.y + py * sd * sz * 0.48 + dy * sw * sd;
+            ctx.fillStyle = C.paws; ctx.lineWidth = 2.5; ctx.strokeStyle = INK;
+            ctx.beginPath(); ctx.ellipse(ex, ey, cell * 0.14, cell * 0.11, Math.atan2(dy, dx), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+        }
+        // голова
+        const hp = pts[0];
+        const himg = HEAD[mood] || HEAD.chill;
+        const hw = cell * 1.7, hh2 = hw * V.varya.aspect.head;
+        if (himg.complete) {
+          ctx.save();
+          ctx.translate(hp.x, hp.y - cell * 0.1);
+          ctx.rotate(dir.x * 0.12 - (dir.y > 0 ? 0 : 0) + (state === "dead" ? Math.sin(hint * 20) * 0.1 : 0));
+          ctx.drawImage(himg, -hw / 2, -hh2 * 0.52, hw, hh2);
+          ctx.restore();
+        }
+
+        // верхняя полоска: что есть что
+        const cy = HUD / 2 + 2;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        for (const [k, dx] of [[6, 0], [7, 58]]) {
+          const on = (k === 6 && last === 6) || (k === 7 && last === 7);
+          const x0 = w / 2 - 29 + dx;
+          ctx.beginPath(); ctx.arc(x0, cy, 15, 0, Math.PI * 2);
+          ctx.fillStyle = on ? FILL[k] : "rgba(255,255,255,.18)"; ctx.fill();
+          ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+          ctx.font = "20px " + FONT; ctx.fillStyle = on ? INK : "rgba(255,255,255,.7)";
+          ctx.fillText(String(k), x0, cy + 1);
+        }
+        ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = 3; ctx.lineCap = "round";
+        const ax = w / 2 + 1;
+        ctx.beginPath(); ctx.moveTo(ax - 8, cy); ctx.lineTo(ax + 8, cy); ctx.moveTo(ax + 3, cy - 5); ctx.lineTo(ax + 8, cy); ctx.lineTo(ax + 3, cy + 5); ctx.stroke();
+        ctx.font = "16px " + FONT; ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.textAlign = "left";
+        ctx.fillText("длина " + snake.length, 14, cy + 1);
+
+        if (state === "wait") {
+          ctx.globalAlpha = 0.8 + Math.sin(hint * 5) * 0.2;
+          ctx.font = Math.round(Math.min(34, w * 0.07)) + "px " + FONT;
+          ctx.textAlign = "center"; ctx.lineJoin = "round"; ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.fillStyle = "#fff";
+          const s = w < 600 ? "СВАЙПНИ, ЧТОБЫ ПОЛЗТИ" : "СТРЕЛКИ - И ПОЛЗЁМ";
+          const ty = oy + fh * 0.3;
+          ctx.strokeText(s, w / 2, ty); ctx.fillText(s, w / 2, ty);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      // отладка для автотестов (невидимо для игрока)
+      root.__dbg = () => ({ snake, food, dir, state, last, COLS, ROWS });
+      return {};
+    },
+  });
+})();
+
+</script>
+</body>
+</html>
