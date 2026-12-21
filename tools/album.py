@@ -45,13 +45,17 @@ google-16|Вечерний сон
 rows = []
 for line in selection.splitlines():
     key, alt = line.split('|')
+    if len(sys.argv)>2 and key not in sys.argv[2:]:
+        continue
     if key in originals:
         path = Path(originals[key])
         with Image.open(path) as raw:
             stamp = raw.getexif().get_ifd(34665).get(36867) or raw.getexif().get(306)
             date = datetime.strptime(stamp[:10],'%Y:%m:%d').date()
     else:
-        path = src/'photos'/(key+'.jpeg')
+        path = src/'originals'/(key+'.jpg')
+        if not path.exists():
+            path = src/'photos'/(key+'.jpeg')
         day,month,year = re.search(key+r'\.jpeg".*?rel="noreferrer">(\d+) (\w+)\.? (\d{4})',page).groups()
         date = datetime(int(year),months.index(month[:3])+1,int(day)).date()
     with Image.open(path) as raw:
@@ -65,6 +69,8 @@ for line in selection.splitlines():
         with Image.open(out) as check:
             assert not check.info.keys() & {'icc_profile','exif','xmp'}
     rows.append(dict(id=key,date=date.isoformat(),alt=alt))
+if len(sys.argv)>2:
+    sys.exit(0)
 data = json.dumps(rows,ensure_ascii=False,indent=2)
 (root/'photos.json').write_text(data,encoding='utf8')
 (root/'photos.js').write_text('const album = '+data+';\n',encoding='utf8')

@@ -10,6 +10,9 @@ for(const y of [...new Set(album.map(p=>p.date.slice(0,4)))].sort().reverse()){
   year.add(new Option(y,y));
 }
 $('#all span').textContent = album.length;
+function fileName(item){
+  return item.id+'.webp'+(item.id==='google-35'?'?v=2':'');
+}
 function draw(){
   visible = order.filter(p=>p.date.startsWith(year.value));
   $('#all').setAttribute('aria-pressed',String(!year.value));
@@ -24,7 +27,7 @@ function draw(){
     const img=card.querySelector('img'),time=card.querySelector('time');
     img.alt=item.alt;
     img.loading=i<8?'eager':'lazy';
-    img.src='thumbs/'+item.id+'.webp';
+    img.src='thumbs/'+fileName(item);
     time.dateTime=item.date;
     time.textContent=dateText(item);
     card.querySelector('.open').onclick=()=>show(i);
@@ -34,7 +37,7 @@ function draw(){
 function show(index){
   current=(index+visible.length)%visible.length;
   const item=visible[current];
-  $('#photo').src='photos/'+item.id+'.webp';
+  $('#photo').src='photos/'+fileName(item);
   $('#photo').alt=item.alt;
   $('#counter').textContent=(current+1)+' / '+visible.length;
   $('#viewer time').textContent=dateText(item);
