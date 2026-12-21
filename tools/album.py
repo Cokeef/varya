@@ -54,12 +54,14 @@ for line in selection.splitlines():
             date = datetime.strptime(stamp[:10],'%Y:%m:%d').date()
     else:
         path = src/'originals'/(key+'.jpg')
-        if not path.exists():
-            path = src/'photos'/(key+'.jpeg')
+        if not path.is_file():
+            raise FileNotFoundError(f'Нужен оригинал {key} в папке originals')
         day,month,year = re.search(key+r'\.jpeg".*?rel="noreferrer">(\d+) (\w+)\.? (\d{4})',page).groups()
         date = datetime(int(year),months.index(month[:3])+1,int(day)).date()
     with Image.open(path) as raw:
         im = ImageOps.exif_transpose(raw).convert('RGB')
+    if max(im.size)<1600:
+        raise ValueError(f'{key}: проверь разрешение оригинала {im.size}')
     im.info.clear()
     for folder,size,q in [('photos',1600,88),('thumbs',640,83)]:
         out = root/folder/(key+'.webp')

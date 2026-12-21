@@ -11,7 +11,7 @@ for(const y of [...new Set(album.map(p=>p.date.slice(0,4)))].sort().reverse()){
 }
 $('#all span').textContent = album.length;
 function fileName(item){
-  return item.id+'.webp'+(item.id==='google-35'?'?v=2':'');
+  return item.id+'.webp'+(item.id.startsWith('google-')?'?v=3':'');
 }
 function draw(){
   visible = order.filter(p=>p.date.startsWith(year.value));
